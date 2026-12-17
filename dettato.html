@@ -1,0 +1,700 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dettato DET</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+:root {
+  --bg: #f3f5f9; --surface: #ffffff; --fg: #18202e; --muted: #5b6577; --line: #d9dee8;
+  --accent: #2f55c4; --accent-ink: #ffffff;
+  --ok: #1d7a46; --ok-bg: #e3f3ea; --warn: #9a5b00; --warn-bg: #fdf0d9; --bad: #b3261e; --bad-bg: #fbe5e3;
+  --font-body: "Atkinson Hyperlegible", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #11151d; --surface: #1a202b; --fg: #e6eaf2; --muted: #9aa4b6; --line: #2c3442;
+    --accent: #7d9cff; --accent-ink: #0d1220;
+    --ok: #6fd39b; --ok-bg: #173226; --warn: #f0b860; --warn-bg: #3a2c12; --bad: #ff8a80; --bad-bg: #3d1c1a;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #11151d; --surface: #1a202b; --fg: #e6eaf2; --muted: #9aa4b6; --line: #2c3442;
+  --accent: #7d9cff; --accent-ink: #0d1220;
+  --ok: #6fd39b; --ok-bg: #173226; --warn: #f0b860; --warn-bg: #3a2c12; --bad: #ff8a80; --bad-bg: #3d1c1a;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; min-width: 0; }
+body { background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 16px; line-height: 1.5; overflow-x: clip; }
+.wrap { max-width: 760px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 24px 40px; display: flex; flex-direction: column; gap: 18px; }
+header { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 10px 16px; }
+.head { display: flex; flex-direction: column; gap: 4px; flex: 1 1 320px; }
+h1 { font-size: 1.6rem; margin: 0; letter-spacing: -0.01em; text-wrap: balance; }
+.sub { color: var(--muted); margin: 0; font-size: 0.95rem; max-width: 62ch; }
+.lang { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; padding: 3px; background: var(--surface); flex: none; }
+.lang button { font: inherit; font-weight: 700; font-size: 0.9rem; min-width: 48px; min-height: 40px; border: none; border-radius: 999px; background: transparent; color: var(--muted); cursor: pointer; }
+.lang button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
+.settings { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: end; }
+.field { display: flex; flex-direction: column; gap: 4px; }
+.field label { font-size: 0.8rem; color: var(--muted); }
+select, input[type="range"] { font: inherit; }
+select { background: var(--surface); color: var(--fg); border: 1px solid var(--line); border-radius: 8px; padding: 8px; min-height: 44px; max-width: 100%; font-size: 16px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 20px; display: flex; flex-direction: column; gap: 16px; }
+.status { display: flex; flex-wrap: wrap; gap: 8px 18px; font-variant-numeric: tabular-nums; color: var(--muted); font-size: 0.9rem; }
+.status b { color: var(--fg); }
+.timer.low b { color: var(--bad); }
+.player { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+.play { width: 72px; height: 72px; border-radius: 50%; border: none; background: var(--accent); color: var(--accent-ink); cursor: pointer; display: grid; place-items: center; flex: none; }
+.play:disabled { opacity: 0.35; cursor: not-allowed; }
+.play svg { width: 30px; height: 30px; fill: currentColor; }
+.dots { display: flex; gap: 6px; }
+.dot { width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--accent); }
+.dot.used { background: var(--accent); opacity: 0.35; }
+.hint { font-size: 0.9rem; color: var(--muted); margin: 0; }
+textarea { width: 100%; min-height: 84px; resize: vertical; font-family: var(--font-mono); font-size: 16px; line-height: 1.5; padding: 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); color: var(--fg); }
+.row { display: flex; gap: 10px; flex-wrap: wrap; }
+button.btn { font: inherit; font-weight: 700; border-radius: 10px; padding: 10px 18px; min-height: 44px; cursor: pointer; border: 1px solid var(--accent); background: var(--accent); color: var(--accent-ink); }
+button.btn.ghost { background: transparent; color: var(--accent); }
+button.btn:disabled { opacity: 0.4; cursor: not-allowed; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.result { border-radius: 10px; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+.result.full { background: var(--ok-bg); }
+.result.part { background: var(--warn-bg); }
+.result h3 { margin: 0; font-size: 1rem; }
+.result.full h3 { color: var(--ok); }
+.result.part h3 { color: var(--warn); }
+.diff { font-family: var(--font-mono); font-size: 0.95rem; line-height: 2; overflow-wrap: anywhere; }
+.w { padding: 1px 3px; border-radius: 4px; }
+.w.miss { background: var(--bad-bg); color: var(--bad); text-decoration: underline dotted; }
+.w.sub { background: var(--bad-bg); color: var(--bad); }
+.w.sub s, .w.extra { color: var(--muted); }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.tag { font-size: 0.8rem; border-radius: 999px; padding: 2px 10px; border: 1px solid var(--line); background: var(--surface); }
+.summary h2 { margin: 0; font-size: 1.1rem; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; }
+.stat { border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; }
+.stat .k { font-size: 0.78rem; color: var(--muted); }
+.stat .v { font-size: 1.35rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+ol.log { margin: 0; padding-left: 1.3em; display: flex; flex-direction: column; gap: 6px; font-size: 0.92rem; }
+ol.log .mono { font-family: var(--font-mono); font-size: 0.86rem; }
+.empty { color: var(--muted); font-size: 0.92rem; margin: 0; }
+.note { font-size: 0.82rem; color: var(--muted); margin: 0; }
+.copied { color: var(--ok); font-size: 0.85rem; align-self: center; }
+pre.copyfallback { white-space: pre-wrap; font-family: var(--font-mono); font-size: 0.8rem; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 10px; overflow-x: auto; }
+.plan { background: var(--surface); border: 2px solid var(--accent); border-radius: 14px; padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; }
+.plan p { margin: 0; }
+.bar { height: 8px; border-radius: 99px; background: var(--line); overflow: hidden; }
+.bar span { display: block; height: 100%; width: 0; background: var(--accent); }
+details.planin summary { cursor: pointer; color: var(--accent); font-weight: 700; min-height: 32px; }
+details.planin .row { margin-top: 8px; }
+details.planin input { font: inherit; font-size: 16px; padding: 8px 10px; min-height: 44px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); flex: 1 1 180px; }
+footer { border-top: 1px solid var(--line); padding-top: 14px; display: flex; flex-direction: column; gap: 4px; font-size: 0.85rem; color: var(--muted); }
+footer b { color: var(--fg); }
+@media (prefers-reduced-motion: no-preference) { .play { transition: transform .12s ease; } .play:not(:disabled):active { transform: scale(0.95); } }
+</style>
+</head>
+<body style="margin:0">
+
+<div class="wrap">
+  <header>
+    <div class="head">
+      <h1 data-i="title">Dettato DET</h1>
+      <p class="sub" data-i="sub"></p>
+    </div>
+    <div class="lang" role="group" aria-label="Lingua / Language">
+      <button id="langIt" aria-pressed="true">IT</button>
+      <button id="langEn" aria-pressed="false">EN</button>
+    </div>
+  </header>
+
+  <section class="plan" id="plan" hidden>
+    <p id="planText"></p>
+    <div class="bar"><span id="planBar"></span></div>
+    <div class="row" id="planDoneRow" hidden><button class="btn" id="planCopy" data-i="copy"></button><span class="copied" id="planCopied" hidden data-i="copied"></span></div>
+  </section>
+  <details class="planin">
+    <summary data-i="planSummary"></summary>
+    <div class="row"><input id="planCode" placeholder="n=10&amp;level=long" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="btn ghost" id="planApply" data-i="planApply"></button></div>
+    <p class="hint" data-i="planHelp"></p>
+  </details>
+
+  <div class="settings">
+    <div class="field">
+      <label for="level" data-i="lblLevel"></label>
+      <select id="level">
+        <option value="mix" data-i="optMix"></option>
+        <option value="long" data-i="optLong"></option>
+        <option value="mid" data-i="optMid"></option>
+        <option value="short" data-i="optShort"></option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="voice" data-i="lblVoice"></label>
+      <select id="voice"><option value="">…</option></select>
+    </div>
+    <div class="field">
+      <label for="rate"><span data-i="lblRate"></span> <span id="rateOut">0.95</span></label>
+      <input id="rate" type="range" min="0.8" max="1.15" step="0.05" value="0.95">
+    </div>
+    <div class="field">
+      <label for="timerOn" data-i="lblTimer"></label>
+      <select id="timerOn"><option value="60" data-i="opt1min"></option><option value="0" data-i="optNoTimer"></option></select>
+    </div>
+  </div>
+
+  <section class="card" aria-live="polite">
+    <div class="status">
+      <span><span data-i="sentence"></span> <b id="idx">1</b> <span data-i="of"></span> <b id="tot">10</b></span>
+      <span class="timer" id="timerBox"><span data-i="time"></span> <b id="timer">1:00</b></span>
+      <span><span data-i="perfectSoFar"></span> <b id="scoreNow">0</b></span>
+    </div>
+    <div class="player">
+      <button class="play" id="play" aria-label="Play">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>
+      </button>
+      <div>
+        <div class="dots" id="dots"></div>
+        <p class="hint" id="hint"></p>
+      </div>
+    </div>
+    <textarea id="answer" spellcheck="false" autocomplete="off" autocapitalize="off"></textarea>
+    <div class="row">
+      <button class="btn" id="submit" data-i="submit"></button>
+      <button class="btn ghost" id="next" hidden></button>
+    </div>
+    <div id="result" hidden></div>
+    <p class="note" id="noSpeech" hidden data-i="noSpeech"></p>
+  </section>
+
+  <section class="card summary">
+    <h2 data-i="session"></h2>
+    <div class="stats">
+      <div class="stat"><div class="k" data-i="stPerfect"></div><div class="v" id="sPerfect">0 / 0</div></div>
+      <div class="stat"><div class="k" data-i="stWords"></div><div class="v" id="sWords">0%</div></div>
+      <div class="stat"><div class="k" data-i="stEnd"></div><div class="v" id="sEnd">0</div></div>
+      <div class="stat"><div class="k" data-i="stSmall"></div><div class="v" id="sSmall">0</div></div>
+    </div>
+    <ol class="log" id="log"></ol>
+    <p class="empty" id="logEmpty" data-i="logEmpty"></p>
+    <div class="row">
+      <button class="btn ghost" id="copy" data-i="copy"></button>
+      <button class="btn ghost" id="restart" data-i="restart"></button>
+      <span class="copied" id="copied" hidden data-i="copied"></span>
+    </div>
+    <pre class="copyfallback" id="copyFallback" hidden></pre>
+  </section>
+
+  <footer>
+    <span><b>© 2026 Lorenzo Pazienza</b>. <span data-i="rights"></span></span>
+    <span data-i="disclaimer"></span>
+    <a href="index.html" style="color:var(--accent)">DET Coach · home</a>
+  </footer>
+</div>
+
+<script>
+{
+const BANK = {
+"short": [
+"The meeting has been moved to Thursday.",
+"She forgot to bring her laptop charger.",
+"We walked to the station after dinner.",
+"The shop closes earlier on Sundays.",
+"He asked whether the library was open.",
+"They missed the last train home.",
+"I'd rather take the bus tomorrow.",
+"The weather changed quickly in the afternoon.",
+"Our neighbors moved to a smaller apartment.",
+"The tickets were cheaper than we expected.",
+"She's already finished her homework.",
+"Could you turn the music down a little?",
+"The kids played outside until it got dark.",
+"He couldn't find his keys this morning.",
+"We've booked a table for eight people.",
+"The library closes at nine on weekdays.",
+"She missed the bus and arrived late.",
+"We ordered pizza for the whole group.",
+"My brother lives two hours away from here.",
+"The printer stopped working this morning.",
+"They've already booked their summer vacation.",
+"Could you send me the slides after class?",
+"The streets were empty on Sunday morning.",
+"He forgot his umbrella at the restaurant.",
+"Our flight was delayed by three hours.",
+"I'll meet you outside the main entrance.",
+"The new bakery sells excellent bread.",
+"She's been learning Spanish for two years.",
+"The children painted pictures of their families.",
+"We walked along the river after lunch.",
+"The elevator is out of order again.",
+"He's waiting for us at the corner.",
+"Please leave your bags at the reception.",
+"The soup was too salty for me.",
+"We'll probably arrive before noon.",
+"Her sister works at the local hospital.",
+"The bus was packed with tourists.",
+"I haven't seen that movie yet.",
+"The store ran out of milk.",
+"They argued about the price of the car.",
+"She left her phone in the taxi.",
+"Our teacher gave us extra homework.",
+"The lights went out during the storm.",
+"He usually cycles to the office.",
+"We spent the weekend at the beach.",
+"The kitchen needs a new fridge.",
+"Did you remember to lock the door?",
+"The concert ended later than planned.",
+"My parents visited us last month.",
+"The coffee machine isn't working today."
+],
+"mid": [
+"The professor postponed the exam because of the strike.",
+"Most students prefer to study in groups before finals.",
+"The company hired three engineers to improve its software.",
+"Prices have risen steadily over the past few months.",
+"The city's new park attracted thousands of visitors.",
+"Researchers collected data from over two hundred schools.",
+"The results suggested that sleep affects memory.",
+"Many employees work from home at least twice a week.",
+"The museum's latest exhibition focuses on ancient trade routes.",
+"Her presentation received positive feedback from the committee.",
+"The team analyzed the survey responses carefully.",
+"Local farmers depend heavily on seasonal rainfall.",
+"The report highlighted several weaknesses in the current system.",
+"Students who attended every lecture performed noticeably better.",
+"The government introduced stricter regulations on plastic packaging.",
+"The lecture was moved to a larger classroom.",
+"Most participants completed the survey online.",
+"The company launched its new product in March.",
+"Rising rents have forced many families to move.",
+"The university's new library opened last semester.",
+"Scientists measured the temperature every hour.",
+"The professor explained the theory with several examples.",
+"Fewer young people are buying cars than before.",
+"The festival attracted visitors from many countries.",
+"Her research focuses on renewable energy storage.",
+"The team's results were published in a scientific journal.",
+"Several students asked for an extension on the deadline.",
+"The city introduced new bike lanes last year.",
+"The manager praised the employees for their hard work.",
+"The data suggested a clear connection between diet and health.",
+"The library has extended its opening hours during exams.",
+"Most of the volunteers were university students.",
+"The new policy affects workers in the public sector.",
+"The committee rejected the proposal without much discussion.",
+"Tourism has become the region's main source of income.",
+"The article compares two different teaching methods.",
+"Doctors recommend at least thirty minutes of exercise a day.",
+"The company's profits fell sharply in the second quarter.",
+"Several witnesses described the accident in similar terms.",
+"The course requires students to submit weekly essays.",
+"Public transport is free for children under twelve.",
+"The study was funded by a private foundation.",
+"The town's population has doubled since the factory opened.",
+"She applied for a scholarship to study abroad.",
+"The engineers identified a problem with the cooling system.",
+"Recent surveys show growing concern about air pollution.",
+"The exhibition was so popular that it was extended.",
+"Students must register for the exam by Friday.",
+"The researchers interviewed people from different age groups.",
+"The government plans to build more affordable housing.",
+"The book has been translated into many languages.",
+"Our department is looking for a new research assistant.",
+"The bridge will remain closed until further notice.",
+"Most of the damage was caused by strong winds.",
+"The professor's comments were extremely helpful."
+],
+"long": [
+"The study's findings were consistent with earlier research on climate adaptation.",
+"Economic inequality has widened considerably in many developed countries.",
+"The committee concluded that the proposal required further evaluation.",
+"Scientists have identified a gene that influences how plants respond to drought.",
+"Rapid urbanization has placed enormous pressure on public infrastructure.",
+"The author argues that technological progress rarely benefits everyone equally.",
+"Several hypotheses were tested before the researchers reached a conclusion.",
+"The psychological effects of social isolation were examined in detail.",
+"Renewable energy sources accounted for nearly half of the country's electricity.",
+"The historian's interpretation challenged widely accepted assumptions about the period.",
+"Insufficient funding prevented the laboratory from completing its experiments.",
+"The archaeologists uncovered pottery fragments dating back several centuries.",
+"Participants were randomly assigned to one of three experimental conditions.",
+"The theory's implications extend far beyond the field of linguistics.",
+"Declining birth rates have significant consequences for pension systems.",
+"The analysis revealed a strong correlation between income and life expectancy.",
+"Migratory birds rely on magnetic fields to navigate across continents.",
+"The negotiations collapsed after both sides refused to compromise.",
+"Ethical concerns have slowed the adoption of facial recognition technology.",
+"The survey's methodology was criticized for relying on a small sample.",
+"The researchers concluded that regular exercise significantly improves memory in older adults.",
+"Urban planners are designing neighborhoods that reduce the need for private cars.",
+"The museum's collection includes paintings that were donated by local families.",
+"Several factors contributed to the rapid decline of the ancient civilization.",
+"The new policy requires companies to report their carbon emissions every year.",
+"Students who received regular feedback performed better on the final examination.",
+"The engineers tested the bridge under extreme weather conditions before opening it.",
+"Historians disagree about the main causes of the economic crisis.",
+"The report emphasized the importance of investing in early childhood education.",
+"Access to clean water remains a serious challenge in many rural communities.",
+"The committee's decision was criticized by several international organizations.",
+"Advances in artificial intelligence have raised important questions about privacy.",
+"The experiment was repeated three times to confirm the accuracy of the results.",
+"Climate scientists predict that sea levels will continue to rise during this century.",
+"The study examined how social media influences the sleeping habits of teenagers.",
+"Traditional farming methods were gradually replaced by modern industrial techniques.",
+"The author's latest novel explores the relationship between memory and identity.",
+"Public transportation systems must adapt to the needs of growing populations.",
+"The survey revealed that most employees would prefer more flexible working hours.",
+"Researchers have developed a vaccine that could protect millions of children.",
+"The findings challenge the widely held belief that intelligence is fixed at birth.",
+"Governments have struggled to regulate companies that operate across national borders.",
+"The excavation revealed that the settlement had been occupied for several centuries.",
+"Critics argued that the reforms would disproportionately affect low-income households.",
+"The data indicate that unemployment has fallen for the third consecutive year.",
+"Participants who slept less than six hours made significantly more errors.",
+"The organization's annual report outlines its priorities for the coming decade.",
+"Scholars have long debated the origins of this particular literary tradition.",
+"The new regulations are intended to prevent banks from taking excessive risks.",
+"Rising sea temperatures have caused widespread damage to coral ecosystems.",
+"The professor emphasized that correlation does not necessarily imply causation.",
+"Immigration has played a central role in the country's economic development.",
+"The vaccine's effectiveness was evaluated in a large international trial.",
+"Several prominent economists have questioned the assumptions behind the model.",
+"The authors acknowledge that their sample was not entirely representative.",
+"Deforestation has accelerated the loss of biodiversity in tropical regions.",
+"The government's response to the crisis was widely considered inadequate.",
+"Advances in genetic engineering have raised profound ethical dilemmas.",
+"The committee recommended that the program be expanded to rural schools.",
+"Childhood experiences can have a lasting influence on adult behavior.",
+"The city's infrastructure was not designed to cope with such heavy rainfall.",
+"The manuscript was discovered in the archives of a small monastery.",
+"Psychologists distinguish between short-term and long-term memory processes.",
+"The proposal was approved despite strong opposition from local residents.",
+"Automation is expected to transform the nature of many professions.",
+"The researchers measured the concentration of pollutants in the river.",
+"Unequal access to education reinforces existing social inequalities.",
+"The museum acquired the painting after a lengthy legal dispute.",
+"Consumers are increasingly concerned about the environmental impact of their purchases.",
+"The treaty was eventually signed by representatives of all participating nations."
+]
+};
+
+const T = {
+  it: {
+    title: "Dettato DET", sub: "Allenamento per Listen and Type: 3 ascolti, 1 minuto, correzione parola per parola con desinenze, parole piccole e ortografia segnate.",
+    lblLevel: "Frasi", optMix: "Miste (più frasi lunghe)", optLong: "Lunghe", optMid: "Medie", optShort: "Brevi",
+    lblVoice: "Voce", lblRate: "Velocità", lblTimer: "Timer", opt1min: "1 minuto", optNoTimer: "Senza timer",
+    sentence: "Frase", of: "di", time: "Tempo", perfectSoFar: "Perfette finora", noLimit: "senza limite",
+    submit: "Invia", next: "Frase successiva", newSet: "Nuova serie", placeholder: "Scrivi qui quello che senti",
+    h0: "Primo ascolto: ascolta senza scrivere.", h1: "Ora scrivi. Usa gli altri ascolti per i buchi.",
+    h2: "Ultimo ascolto rimasto: controlla -ed, -s, 's e le parole piccole.", h3: "Nessun ascolto rimasto. Rileggi e invia.",
+    hDone: "Leggi la correzione, poi passa alla frase successiva.",
+    noSpeech: "Questo browser non legge il testo ad alta voce. Apri la pagina in Chrome, Safari o Edge.",
+    session: "Questa sessione", stPerfect: "Frasi perfette", stWords: "Parole giuste", stEnd: "Desinenze e accordi", stSmall: "Parole piccole perse",
+    logEmpty: "Le frasi che sbagli compariranno qui, con la versione corretta.",
+    copy: "Copia il riepilogo", restart: "Nuova serie", copied: "Copiato",
+    rights: "Tutti i diritti riservati.",
+    disclaimer: "Frasi originali scritte nello stile del Duolingo English Test, con ortografia americana. La voce è quella sintetica del tuo dispositivo, non la voce del test. Pagina non ufficiale, non affiliata a Duolingo.",
+    perfect: "Perfetta", partial: (o, t) => `Parzialmente corretta: ${o} parole su ${t}`, wrote: "Hai scritto", empty: "(vuoto)",
+    missing: w => `manca "${w}"`, voiceDefault: "Voce predefinita",
+    cls: { end: "desinenza", agree: "accordo", sound: "suono simile", spell: "ortografia", diff: "parola diversa", split: "parola staccata" },
+    tags: { end: "Desinenze e accordi", small: "Parole piccole", spell: "Ortografia", diff: "Parole sentite male", miss: "Parole mancanti", extra: "Parole in più" },
+    sumTitle: "Dettato DET", level: "frasi", sumLine: (p, n, w) => `Frasi perfette ${p}/${n}, parole giuste ${w}%`, written: "Scritto",
+    planSummary: "Hai un piano dalla tua AI?", planApply: "Applica",
+    planHelp: "Incolla il codice che ti ha dato la tua AI, per esempio n=10&level=long (10 frasi lunghe). level può essere mix, short, mid o long. Applicarlo azzera la sessione.",
+    planText: (p, a) => `Piano della tua AI: ${p.n} frasi (${T.it["opt" + {mix: "Mix", short: "Short", mid: "Mid", long: "Long"}[p.level]].toLowerCase()}). Fatte: ${Math.min(a, p.n)}/${p.n}.`,
+    planDone: "Piano completato. Copia il riepilogo e incollalo nella chat con la tua AI.", planBad: "Codice non valido. Esempio: n=10&level=long", planLine: "Piano"
+  },
+  en: {
+    title: "DET Dictation", sub: "Practice for Listen and Type: 3 plays, 1 minute, word-by-word correction that marks endings, small words and spelling.",
+    lblLevel: "Sentences", optMix: "Mixed (mostly long)", optLong: "Long", optMid: "Medium", optShort: "Short",
+    lblVoice: "Voice", lblRate: "Speed", lblTimer: "Timer", opt1min: "1 minute", optNoTimer: "No timer",
+    sentence: "Sentence", of: "of", time: "Time", perfectSoFar: "Perfect so far", noLimit: "no limit",
+    submit: "Submit", next: "Next sentence", newSet: "New set", placeholder: "Type what you hear",
+    h0: "First play: listen without typing.", h1: "Now type. Use the other plays to fill the gaps.",
+    h2: "One play left: check -ed, -s, 's and the small words.", h3: "No plays left. Reread and submit.",
+    hDone: "Read the correction, then go to the next sentence.",
+    noSpeech: "This browser cannot read text aloud. Open the page in Chrome, Safari or Edge.",
+    session: "This session", stPerfect: "Perfect sentences", stWords: "Words correct", stEnd: "Endings and agreement", stSmall: "Small words missed",
+    logEmpty: "Sentences you get wrong will appear here, with the correct version.",
+    copy: "Copy summary", restart: "New set", copied: "Copied",
+    rights: "All rights reserved.",
+    disclaimer: "Original sentences written in the style of the Duolingo English Test, with American spelling. The voice is your device's synthetic voice, not the test voice. Unofficial page, not affiliated with Duolingo.",
+    perfect: "Perfect", partial: (o, t) => `Partly correct: ${o} of ${t} words`, wrote: "You wrote", empty: "(empty)",
+    missing: w => `missing "${w}"`, voiceDefault: "Default voice",
+    cls: { end: "ending", agree: "agreement", sound: "sound-alike", spell: "spelling", diff: "different word", split: "split word" },
+    tags: { end: "Endings and agreement", small: "Small words", spell: "Spelling", diff: "Misheard words", miss: "Missing words", extra: "Extra words" },
+    sumTitle: "DET Dictation", level: "sentences", sumLine: (p, n, w) => `Perfect sentences ${p}/${n}, words correct ${w}%`, written: "Typed",
+    planSummary: "Got a plan from your AI?", planApply: "Apply",
+    planHelp: "Paste the code your AI gave you, for example n=10&level=long (10 long sentences). level can be mix, short, mid or long. Applying it resets the session.",
+    planText: (p, a) => `Your AI's plan: ${p.n} sentences (${T.en["opt" + {mix: "Mix", short: "Short", mid: "Mid", long: "Long"}[p.level]].toLowerCase()}). Done: ${Math.min(a, p.n)}/${p.n}.`,
+    planDone: "Plan complete. Copy the summary and paste it into the chat with your AI.", planBad: "Invalid code. Example: n=10&level=long", planLine: "Plan"
+  }
+};
+let lang = null;
+try { lang = localStorage.getItem("det-lang"); } catch (e) {}
+if (lang !== "it" && lang !== "en") lang = (navigator.language || "").toLowerCase().startsWith("it") ? "it" : "en";
+const t = k => T[lang][k];
+
+const SMALL = new Set(["a","an","the","of","to","in","on","at","for","by","with","from","and","or","but","is","are","was","were","be","been","has","have","had","it","its","that","this","as","than","up","down","i'd","i've","we've","she's","he's","it's","they're"]);
+const MAX_PLAYS = 3; let SET_SIZE = 10, plan = null;
+const $ = id => document.getElementById(id);
+let set = [], pos = 0, plays = 0, timeLeft = 60, tick = null, answered = false, results = [], voices = [];
+
+function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+function seenSet() { try { return new Set(JSON.parse(localStorage.getItem("det-dict-seen") || "[]")); } catch (e) { return new Set(); } }
+function markSeen(x) { try { const s = seenSet(); s.add(x); localStorage.setItem("det-dict-seen", JSON.stringify([...s])); } catch (e) {} }
+function pick(list, n) { const seen = seenSet(); return [...shuffle(list.filter(x => !seen.has(x))), ...shuffle(list.filter(x => seen.has(x)))].slice(0, n); }
+function buildSet() {
+  const lv = $("level").value;
+  if (lv === "mix") { const s = Math.round(SET_SIZE * 0.2), m = Math.round(SET_SIZE * 0.3); return shuffle([...pick(BANK.short, s), ...pick(BANK.mid, m), ...pick(BANK.long, SET_SIZE - s - m)]); }
+  return pick(BANK[lv], SET_SIZE);
+}
+
+function loadVoices() {
+  if (!("speechSynthesis" in window)) { $("noSpeech").hidden = false; $("play").disabled = true; return; }
+  voices = speechSynthesis.getVoices().filter(v => /^en(-|_)/i.test(v.lang));
+  const sel = $("voice");
+  if (!voices.length) { sel.innerHTML = `<option value="">${t("voiceDefault")}</option>`; return; }
+  const us = voices.filter(v => /US/i.test(v.lang));
+  const ordered = [...us, ...voices.filter(v => !/US/i.test(v.lang))];
+  let saved = null; try { saved = localStorage.getItem("det-voice"); } catch (e) {}
+  sel.innerHTML = ordered.map(v => `<option value="${esc(v.name)}">${esc(v.name)} (${esc(v.lang)})</option>`).join("");
+  const pref = ordered.find(v => v.name === saved) || ordered.find(v => /Samantha|Google US English|Alex|Ava|Allison/i.test(v.name)) || ordered[0];
+  if (pref) sel.value = pref.name;
+}
+function speak(text) {
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  const v = voices.find(v => v.name === $("voice").value);
+  if (v) { u.voice = v; u.lang = v.lang; } else u.lang = "en-US";
+  u.rate = parseFloat($("rate").value);
+  speechSynthesis.speak(u);
+}
+
+function fmt(s) { s = Math.max(s, 0); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); }
+function renderDots() {
+  $("dots").innerHTML = Array.from({ length: MAX_PLAYS }, (_, i) => `<span class="dot${i < plays ? " used" : ""}"></span>`).join("");
+  $("play").disabled = plays >= MAX_PLAYS || answered || !("speechSynthesis" in window);
+  $("hint").textContent = answered ? t("hDone") : t("h" + Math.min(plays, 3));
+}
+function startTimer() {
+  const limit = parseInt($("timerOn").value, 10);
+  if (!limit || tick) return;
+  timeLeft = limit; $("timer").textContent = fmt(timeLeft);
+  tick = setInterval(() => {
+    timeLeft--; $("timer").textContent = fmt(timeLeft);
+    $("timerBox").classList.toggle("low", timeLeft <= 10);
+    if (timeLeft <= 0) { stopTimer(); submit(); }
+  }, 1000);
+}
+function stopTimer() { clearInterval(tick); tick = null; }
+function timerLabel() { const limit = parseInt($("timerOn").value, 10); return limit ? fmt(limit) : t("noLimit"); }
+
+function loadSentence() {
+  answered = false; plays = 0; stopTimer();
+  $("timer").textContent = timerLabel(); $("timerBox").classList.remove("low");
+  $("idx").textContent = pos + 1; $("tot").textContent = set.length;
+  $("answer").value = ""; $("answer").disabled = false;
+  $("result").hidden = true; $("next").hidden = true; $("submit").disabled = false;
+  renderDots();
+}
+
+// ---------- correzione ----------
+function norm(s) { return s.normalize("NFD").replace(/[\u0300-\u036f]/g, ""); }
+function tokens(s) { return norm(s).toLowerCase().replace(/[‘’`]/g, "'").replace(/-/g, " ").replace(/[^a-z0-9' ]+/g, " ").split(/\s+/).filter(Boolean); }
+function displayTokens(s) { return s.replace(/-/g, " ").split(/\s+/).filter(Boolean); }
+function align(a, b) {
+  const n = a.length, m = b.length, d = Array.from({ length: n + 1 }, () => new Array(m + 1).fill(0));
+  for (let i = 0; i <= n; i++) d[i][0] = i;
+  for (let j = 0; j <= m; j++) d[0][j] = j;
+  for (let i = 1; i <= n; i++) for (let j = 1; j <= m; j++)
+    d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+  const ops = []; let i = n, j = m;
+  while (i > 0 || j > 0) {
+    if (i > 0 && j > 0 && d[i][j] === d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)) { ops.push({ op: a[i - 1] === b[j - 1] ? "ok" : "sub", ti: i - 1, yi: j - 1 }); i--; j--; }
+    else if (i > 0 && d[i][j] === d[i - 1][j] + 1) { ops.push({ op: "miss", ti: i - 1 }); i--; }
+    else { ops.push({ op: "extra", yi: j - 1 }); j--; }
+  }
+  return ops.reverse();
+}
+function stem(w) {
+  w = w.replace(/'s$/, "");
+  if (w.length > 4 && /(ies|ied|ier)$/.test(w)) return w.slice(0, -3) + "y";
+  for (const suf of ["ier", "ied", "ies", "ing", "ed", "es", "er", "ly", "s", "d"]) if (w.length > suf.length + 2 && w.endsWith(suf)) return w.slice(0, -suf.length);
+  return w;
+}
+function lev(a, b) {
+  const d = Array.from({ length: a.length + 1 }, (_, i) => [i]);
+  for (let j = 1; j <= b.length; j++) d[0][j] = j;
+  for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++)
+    d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+  return d[a.length][b.length];
+}
+const AGREE = [["has","have"],["is","are"],["was","were"],["does","do"],["this","these"],["that","those"]];
+const SOUND = [["where","were"],["their","there"],["then","than"],["its","it's"],["to","too"],["your","you're"],["here","hear"],["whether","weather"],["affect","effect"],["accept","except"],["know","no"],["right","write"],["weak","week"]];
+function classify(target, typed) {
+  if (SOUND.some(([a, b]) => (target === a && typed === b) || (target === b && typed === a))) return "sound";
+  if (AGREE.some(([a, b]) => (target === a && typed === b) || (target === b && typed === a))) return "agree";
+  if (stem(target) === stem(typed) || stem(target) === typed || stem(typed) === target || target.startsWith(typed) || typed.startsWith(target)) return "end";
+  const p = Math.min(target.length, typed.length);
+  if (p >= 6 && target.slice(0, p - 2) === typed.slice(0, p - 2) && Math.abs(target.length - typed.length) <= 2) return "end";
+  if (target.length > 3 && lev(target, typed) <= 2) return "spell";
+  return "diff";
+}
+function joinSplit(tt, y) {
+  const out = [];
+  for (let i = 0; i < y.length; i++) {
+    if (i + 1 < y.length && tt.includes(y[i] + y[i + 1]) && !tt.includes(y[i])) { out.push({ w: y[i] + y[i + 1], split: y[i] + " " + y[i + 1] }); i++; }
+    else out.push({ w: y[i] });
+  }
+  return out;
+}
+// salva dati grezzi; i testi si compongono al momento, così cambiano con la lingua
+function grade(target, typedRaw) {
+  const tt = tokens(target), shown = displayTokens(target);
+  const joined = joinSplit(tt, tokens(typedRaw)), y = joined.map(o => o.w);
+  const ops = align(tt, y);
+  let ok = 0; const cats = { end: 0, small: 0, spell: 0, diff: 0, miss: 0, extra: 0 }; const parts = [], errs = [];
+  for (const o of ops) {
+    if (o.op === "ok") { ok++; parts.push({ c: "", s: shown[o.ti] }); }
+    else if (o.op === "miss") {
+      const w = tt[o.ti]; SMALL.has(w) ? cats.small++ : cats.miss++;
+      errs.push({ miss: w }); parts.push({ c: "miss", s: shown[o.ti] });
+    } else if (o.op === "sub") {
+      const c = classify(tt[o.ti], y[o.yi]);
+      if (c === "end" || c === "agree") cats.end++; else if (c === "spell") cats.spell++; else if (c === "diff" && SMALL.has(tt[o.ti])) cats.small++; else cats.diff++;
+      errs.push({ typed: y[o.yi], word: tt[o.ti], c }); parts.push({ c: "sub", s: shown[o.ti], typed: y[o.yi], k: c });
+    } else { cats.extra++; parts.push({ c: "extra", typed: y[o.yi] }); }
+  }
+  for (const s of joined.filter(o => o.split)) { cats.spell++; ok = Math.max(0, ok - 1); errs.push({ typed: s.split, word: s.w, c: "split" }); }
+  const perfect = ok === tt.length && y.length === tt.length && !joined.some(o => o.split);
+  return { target, typed: typedRaw.trim(), ok, total: tt.length, perfect, cats, parts, errs };
+}
+function errText(e) { return e.miss ? t("missing")(e.miss) : `${e.typed} → ${e.word} (${t("cls")[e.c]})`; }
+function partsHTML(parts) {
+  return parts.map(p => p.c === "" ? `<span class="w">${esc(p.s)}</span>`
+    : p.c === "miss" ? `<span class="w miss">${esc(p.s)}</span>`
+    : p.c === "sub" ? `<span class="w sub" title="${esc(t("cls")[p.k])}"><s>${esc(p.typed)}</s> ${esc(p.s)}</span>`
+    : `<span class="w extra"><s>${esc(p.typed)}</s></span>`).join(" ");
+}
+
+function showResult() {
+  const r = results[results.length - 1]; if (!r || !answered) return;
+  const tagList = Object.keys(r.cats).filter(k => r.cats[k]).map(k => `${t("tags")[k]}: ${r.cats[k]}`);
+  const box = $("result");
+  box.className = "result " + (r.perfect ? "full" : "part");
+  box.innerHTML = `<h3>${r.perfect ? t("perfect") : t("partial")(r.ok, r.total)}</h3><div class="diff">${partsHTML(r.parts)}</div>${tagList.length ? `<div class="tags">${tagList.map(x => `<span class="tag">${x}</span>`).join("")}</div>` : ""}`;
+  box.hidden = false;
+  $("next").hidden = false; $("next").textContent = pos + 1 < set.length ? t("next") : t("newSet");
+}
+function submit() {
+  if (answered) return;
+  answered = true; stopTimer(); if ("speechSynthesis" in window) speechSynthesis.cancel();
+  results.push(grade(set[pos], $("answer").value));
+  markSeen(set[pos]);
+  $("answer").disabled = true; $("submit").disabled = true;
+  showResult(); renderDots(); renderSummary(); $("next").focus();
+}
+
+function renderSummary() {
+  const n = results.length, perfect = results.filter(r => r.perfect).length;
+  const words = results.reduce((a, r) => a + r.total, 0), ok = results.reduce((a, r) => a + r.ok, 0);
+  $("sPerfect").textContent = `${perfect} / ${n}`;
+  $("sWords").textContent = words ? Math.round(100 * ok / words) + "%" : "0%";
+  $("sEnd").textContent = results.reduce((a, r) => a + r.cats.end, 0);
+  $("sSmall").textContent = results.reduce((a, r) => a + r.cats.small, 0);
+  $("scoreNow").textContent = perfect;
+  const wrong = results.filter(r => !r.perfect);
+  $("logEmpty").hidden = wrong.length > 0;
+  renderPlan();
+  $("log").innerHTML = wrong.map(r => `<li><div>${esc(r.target)}</div><div class="mono">${t("wrote")}: ${esc(r.typed || t("empty"))}</div></li>`).join("");
+}
+function summaryText() {
+  const n = results.length, perfect = results.filter(r => r.perfect).length;
+  const words = results.reduce((a, r) => a + r.total, 0), ok = results.reduce((a, r) => a + r.ok, 0);
+  const sum = k => results.reduce((a, r) => a + r.cats[k], 0);
+  let s = `${t("sumTitle")}, ${new Date().toLocaleDateString(lang === "it" ? "it-IT" : "en-US")}, ${t("level")}: ${$("level").selectedOptions[0].text}\n`;
+  if (plan) s += `${t("planLine")}: n=${plan.n}&level=${plan.level}, ${Math.min(n, plan.n)}/${plan.n}\n`;
+  s += t("sumLine")(perfect, n, words ? Math.round(100 * ok / words) : 0) + "\n";
+  s += Object.keys(t("tags")).map(k => `${t("tags")[k]} ${sum(k)}`).join(", ") + "\n\n";
+  results.filter(r => !r.perfect).forEach((r, i) => { s += `${i + 1}. ${r.target}\n   ${t("written")}: ${r.typed || t("empty")}\n   ${r.errs.map(errText).join("; ")}\n`; });
+  return s;
+}
+
+function newSet() { set = buildSet(); pos = 0; loadSentence(); }
+
+$("play").addEventListener("click", () => {
+  if (plays >= MAX_PLAYS || answered) return;
+  plays++; speak(set[pos]); startTimer(); renderDots();
+  if (plays >= 2) $("answer").focus();
+});
+$("submit").addEventListener("click", submit);
+$("answer").addEventListener("keydown", e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); submit(); } });
+$("next").addEventListener("click", () => { if (pos + 1 < set.length) { pos++; loadSentence(); } else newSet(); });
+$("restart").addEventListener("click", () => { results = []; renderSummary(); newSet(); });
+$("level").addEventListener("change", newSet);
+$("timerOn").addEventListener("change", () => { if (!tick) $("timer").textContent = timerLabel(); });
+$("rate").addEventListener("input", e => { $("rateOut").textContent = parseFloat(e.target.value).toFixed(2); });
+$("voice").addEventListener("change", e => { try { localStorage.setItem("det-voice", e.target.value); } catch (err) {} });
+$("copy").addEventListener("click", () => {
+  const text = summaryText();
+  const fallback = () => { $("copyFallback").textContent = text; $("copyFallback").hidden = false; };
+  const show = () => { $("copied").hidden = false; setTimeout(() => $("copied").hidden = true, 2000); };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(show).catch(fallback); else fallback();
+});
+
+function parsePlan(str) {
+  const m = {};
+  String(str || "").replace(/^#/, "").split(/[&,;\s]+/).forEach(kv => { const [k, v] = kv.split("="); if (k && v) m[k.trim().toLowerCase()] = v.trim().toLowerCase(); });
+  const n = parseInt(m.n, 10);
+  if (!(n > 0)) return null;
+  return { n: Math.min(n, 50), level: ["mix", "short", "mid", "long"].includes(m.level) ? m.level : "mix" };
+}
+function applyPlan(p) { plan = p; SET_SIZE = p.n; $("level").value = p.level; results = []; newSet(); renderSummary(); }
+function renderPlan() {
+  if (!plan) { $("plan").hidden = true; return; }
+  const a = results.length, done = a >= plan.n;
+  $("plan").hidden = false;
+  $("planText").textContent = done ? t("planDone") : t("planText")(plan, a);
+  $("planBar").style.width = Math.round(100 * Math.min(a, plan.n) / plan.n) + "%";
+  $("planDoneRow").hidden = !done;
+}
+$("planApply").addEventListener("click", () => {
+  const p = parsePlan($("planCode").value);
+  if (!p) { $("planCode").value = ""; $("planCode").placeholder = t("planBad"); return; }
+  $("planCode").closest("details").open = false; applyPlan(p);
+});
+$("planCode").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); $("planApply").click(); } });
+$("planCopy").addEventListener("click", () => {
+  const text = summaryText();
+  const fallback = () => { $("copyFallback").textContent = text; $("copyFallback").hidden = false; $("copyFallback").scrollIntoView(); };
+  const show = () => { $("planCopied").hidden = false; setTimeout(() => $("planCopied").hidden = true, 2000); };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(show).catch(fallback); else fallback();
+});
+window.addEventListener("hashchange", () => { const p = parsePlan(location.hash); if (p) applyPlan(p); });
+
+function applyLang() {
+  document.documentElement.lang = lang;
+  document.querySelectorAll("[data-i]").forEach(el => { const v = T[lang][el.dataset.i]; if (typeof v === "string") el.textContent = v; });
+  $("answer").placeholder = t("placeholder");
+  $("langIt").setAttribute("aria-pressed", lang === "it"); $("langEn").setAttribute("aria-pressed", lang === "en");
+  if (!tick) $("timer").textContent = timerLabel();
+  renderDots(); showResult(); renderSummary();
+}
+function setLang(l) { lang = l; try { localStorage.setItem("det-lang", l); } catch (e) {} applyLang(); }
+$("langIt").addEventListener("click", () => setLang("it"));
+$("langEn").addEventListener("click", () => setLang("en"));
+
+if ("speechSynthesis" in window) { loadVoices(); speechSynthesis.onvoiceschanged = loadVoices; } else loadVoices();
+newSet(); applyLang();
+{ const p = parsePlan(location.hash); if (p) applyPlan(p); }
+}
+</script>
+
+</body>
+</html>

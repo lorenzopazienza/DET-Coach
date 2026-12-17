@@ -1,0 +1,1694 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lettura DET</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+:root {
+  --bg: #f3f5f9; --surface: #ffffff; --fg: #18202e; --muted: #5b6577; --line: #d9dee8;
+  --accent: #2f55c4; --accent-ink: #ffffff;
+  --ok: #1d7a46; --ok-bg: #e3f3ea; --warn: #9a5b00; --warn-bg: #fdf0d9; --bad: #b3261e; --bad-bg: #fbe5e3;
+  --font-body: "Atkinson Hyperlegible", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #11151d; --surface: #1a202b; --fg: #e6eaf2; --muted: #9aa4b6; --line: #2c3442;
+    --accent: #7d9cff; --accent-ink: #0d1220;
+    --ok: #6fd39b; --ok-bg: #173226; --warn: #f0b860; --warn-bg: #3a2c12; --bad: #ff8a80; --bad-bg: #3d1c1a;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #11151d; --surface: #1a202b; --fg: #e6eaf2; --muted: #9aa4b6; --line: #2c3442;
+  --accent: #7d9cff; --accent-ink: #0d1220;
+  --ok: #6fd39b; --ok-bg: #173226; --warn: #f0b860; --warn-bg: #3a2c12; --bad: #ff8a80; --bad-bg: #3d1c1a;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; min-width: 0; }
+body { background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 16px; line-height: 1.5; overflow-x: clip; }
+.wrap { max-width: 800px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 24px 40px; display: flex; flex-direction: column; gap: 18px; }
+header { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 10px 16px; }
+.head { display: flex; flex-direction: column; gap: 4px; flex: 1 1 320px; }
+h1 { font-size: 1.6rem; margin: 0; letter-spacing: -0.01em; }
+.sub { color: var(--muted); margin: 0; font-size: 0.95rem; max-width: 64ch; }
+.lang { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; padding: 3px; background: var(--surface); flex: none; }
+.lang button { font: inherit; font-weight: 700; font-size: 0.9rem; min-width: 48px; min-height: 40px; border: none; border-radius: 999px; background: transparent; color: var(--muted); cursor: pointer; }
+.lang button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
+.tabs { display: flex; gap: 6px; flex-wrap: wrap; border-bottom: 1px solid var(--line); }
+.tab { font: inherit; font-weight: 700; background: none; border: none; border-bottom: 3px solid transparent; padding: 10px 12px; min-height: 44px; color: var(--muted); cursor: pointer; }
+.tab[aria-selected="true"] { color: var(--accent); border-bottom-color: var(--accent); }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 20px; display: flex; flex-direction: column; gap: 16px; }
+.status { display: flex; flex-wrap: wrap; gap: 8px 18px; font-variant-numeric: tabular-nums; color: var(--muted); font-size: 0.9rem; }
+.status b { color: var(--fg); }
+.low b { color: var(--bad); }
+.ptitle { font-weight: 700; font-size: 1.05rem; margin: 0; }
+.passage { font-size: 1.02rem; line-height: 2.3; max-width: 70ch; overflow-wrap: anywhere; }
+.gap { display: inline-flex; align-items: center; gap: 2px; white-space: nowrap; vertical-align: middle; margin-inline: 1px; }
+.lb { width: 1.35em; height: 1.75em; padding: 0; text-align: center; font-family: var(--font-mono); font-size: 0.95rem; line-height: 1; border: 1px solid var(--line); border-radius: 4px; background: var(--bg); color: var(--fg); }
+.lb.given { display: inline-grid; place-items: center; background: var(--surface); color: var(--muted); }
+input.lb { border-color: var(--accent); font-size: 16px; }
+input.lb:focus { outline: 2px solid var(--accent); outline-offset: 0; }
+input.lb:disabled { opacity: 1; }
+.gap.right input.lb { border-color: var(--ok); background: var(--ok-bg); color: var(--ok); }
+.gap.wrong input.lb, .gap.empty input.lb { border-color: var(--bad); background: var(--bad-bg); color: var(--bad); }
+.fix { font-family: var(--font-mono); font-size: 0.8rem; color: var(--ok); margin-left: 4px; }
+.sentence { font-size: 1.1rem; line-height: 2.2; }
+.row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+button.btn { font: inherit; font-weight: 700; border-radius: 10px; padding: 10px 18px; min-height: 44px; cursor: pointer; border: 1px solid var(--accent); background: var(--accent); color: var(--accent-ink); }
+button.btn.ghost { background: transparent; color: var(--accent); }
+button.btn:disabled { opacity: 0.4; cursor: not-allowed; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.result { border-radius: 10px; padding: 14px; display: flex; flex-direction: column; gap: 8px; }
+.result.full { background: var(--ok-bg); }
+.result.part { background: var(--warn-bg); }
+.result h3 { margin: 0; font-size: 1rem; }
+.result.full h3 { color: var(--ok); }
+.result.part h3 { color: var(--warn); }
+.result p { margin: 0; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.tag { font-size: 0.8rem; border-radius: 999px; padding: 2px 10px; border: 1px solid var(--line); background: var(--surface); }
+.hint { font-size: 0.9rem; color: var(--muted); margin: 0; }
+.summary h2 { margin: 0; font-size: 1.1rem; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+.stat { border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; }
+.stat .k { font-size: 0.78rem; color: var(--muted); }
+.stat .v { font-size: 1.35rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+ol.log { margin: 0; padding-left: 1.3em; display: flex; flex-direction: column; gap: 4px; font-size: 0.92rem; }
+.mono { font-family: var(--font-mono); font-size: 0.86rem; }
+.empty-note { color: var(--muted); font-size: 0.92rem; margin: 0; }
+.note { font-size: 0.82rem; color: var(--muted); margin: 0; }
+.copied { color: var(--ok); font-size: 0.85rem; }
+@media (max-width: 480px) { .lb { width: 1.2em; } .card { padding: 16px; } }
+pre.copyfallback { white-space: pre-wrap; font-family: var(--font-mono); font-size: 0.8rem; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 10px; overflow-x: auto; }
+.plan { background: var(--surface); border: 2px solid var(--accent); border-radius: 14px; padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; }
+.plan p { margin: 0; }
+.bar { height: 8px; border-radius: 99px; background: var(--line); overflow: hidden; }
+.bar span { display: block; height: 100%; width: 0; background: var(--accent); }
+details.planin summary { cursor: pointer; color: var(--accent); font-weight: 700; min-height: 32px; }
+details.planin .row { margin-top: 8px; }
+details.planin input { font: inherit; font-size: 16px; padding: 8px 10px; min-height: 44px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); flex: 1 1 180px; }
+footer { border-top: 1px solid var(--line); padding-top: 14px; display: flex; flex-direction: column; gap: 4px; font-size: 0.85rem; color: var(--muted); }
+footer b { color: var(--fg); }
+</style>
+</head>
+<body style="margin:0">
+
+<div class="wrap">
+  <header>
+    <div class="head">
+      <h1 data-i="title">Lettura DET</h1>
+      <p class="sub" data-i="sub"></p>
+    </div>
+    <div class="lang" role="group" aria-label="Lingua / Language">
+      <button id="langIt" aria-pressed="true">IT</button>
+      <button id="langEn" aria-pressed="false">EN</button>
+    </div>
+  </header>
+
+  <section class="plan" id="plan" hidden>
+    <p id="planText"></p>
+    <div class="bar"><span id="planBar"></span></div>
+    <div class="row" id="planDoneRow" hidden><button class="btn" id="planCopy" data-i="copy"></button><span class="copied" id="planCopied" hidden data-i="copied"></span></div>
+  </section>
+  <details class="planin">
+    <summary data-i="planSummary"></summary>
+    <div class="row"><input id="planCode" placeholder="rc=2&amp;fb=10" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="btn ghost" id="planApply" data-i="planApply"></button></div>
+    <p class="hint" data-i="planHelp"></p>
+  </details>
+
+  <div class="tabs" role="tablist">
+    <button class="tab" role="tab" id="tabRC" aria-selected="true">Read and Complete</button>
+    <button class="tab" role="tab" id="tabFB" aria-selected="false">Fill in the Blanks</button>
+  </div>
+
+  <section class="card" id="paneRC" aria-live="polite">
+    <div class="status">
+      <span><span data-i="passage"></span> <b id="rcIdx">1</b> <span data-i="of"></span> <b id="rcTot">50</b></span>
+      <span id="rcTimerBox"><span data-i="time"></span> <b id="rcTimer">3:00</b></span>
+    </div>
+    <p class="ptitle" id="rcTitle"></p>
+    <div class="passage" id="rcText"></div>
+    <p class="hint" data-i="rcHint"></p>
+    <div class="row">
+      <button class="btn" id="rcSubmit" data-i="rcSubmit"></button>
+      <button class="btn ghost" id="rcSkip" data-i="rcSkip"></button>
+      <button class="btn ghost" id="rcNext" hidden></button>
+    </div>
+    <div id="rcResult" hidden></div>
+  </section>
+
+  <section class="card" id="paneFB" hidden aria-live="polite">
+    <div class="status">
+      <span><span data-i="sentence"></span> <b id="fbIdx">1</b> <span data-i="of"></span> <b id="fbTot">10</b></span>
+      <span id="fbTimerBox"><span data-i="time"></span> <b id="fbTimer">0:20</b></span>
+      <span><span data-i="rightSoFar"></span> <b id="fbScore">0</b></span>
+    </div>
+    <div class="sentence" id="fbText"></div>
+    <p class="hint" data-i="fbHint"></p>
+    <div class="row">
+      <button class="btn" id="fbSubmit" data-i="fbSubmit"></button>
+      <button class="btn ghost" id="fbNext" hidden></button>
+    </div>
+    <div id="fbResult" hidden></div>
+  </section>
+
+  <section class="card summary">
+    <h2 data-i="session"></h2>
+    <div class="stats">
+      <div class="stat"><div class="k">Read and Complete</div><div class="v" id="sRC">0%</div></div>
+      <div class="stat"><div class="k">Fill in the Blanks</div><div class="v" id="sFB">0 / 0</div></div>
+      <div class="stat"><div class="k" data-i="stEmpty"></div><div class="v" id="sEmpty">0</div></div>
+      <div class="stat"><div class="k" data-i="stSpell"></div><div class="v" id="sSpell">0</div></div>
+    </div>
+    <ol class="log" id="log"></ol>
+    <p class="empty-note" id="logEmpty" data-i="logEmpty"></p>
+    <div class="row">
+      <button class="btn ghost" id="copy" data-i="copy"></button>
+      <button class="btn ghost" id="restart" data-i="restart"></button>
+      <span class="copied" id="copied" hidden data-i="copied"></span>
+    </div>
+    <pre class="copyfallback" id="copyFallback" hidden></pre>
+  </section>
+
+  <footer>
+    <span><b>© 2026 Lorenzo Pazienza</b>. <span data-i="rights"></span></span>
+    <span data-i="disclaimer"></span>
+    <a href="index.html" style="color:var(--accent)">DET Coach · home</a>
+  </footer>
+</div>
+
+<script>
+{
+const PASSAGES = [
+[
+"Sleep and Memory",
+"Sleep plays a central role in how we learn. During the night, the brain replays information collected during the day and transfers it into long-term memory. Researchers have found that students who sleep after studying remember significantly more than those who stay awake. This effect is strongest for facts and vocabulary, but it also applies to motor skills such as playing an instrument. For this reason, many experts argue that cutting sleep before an exam is one of the least effective strategies a student can choose."
+],
+[
+"Urban Gardens",
+"Urban gardens have become increasingly common in large cities. They are usually created on unused land, rooftops, or even balconies. Besides producing fresh vegetables, these gardens offer residents a place to meet their neighbors and spend time outdoors. Some studies suggest that they also reduce stress and improve air quality in crowded areas. However, finding enough space remains a major challenge, and many projects depend on volunteers who may not be able to continue working for long periods."
+],
+[
+"The History of Paper",
+"Paper was invented in China almost two thousand years ago. Early paper was made from plant fibers that were soaked in water, pressed, and dried in the sun. The technique slowly spread along trade routes to the Middle East and later to Europe. Before paper became widely available, people wrote on materials such as animal skin, which was expensive and difficult to produce. The arrival of cheap paper made books more accessible and helped knowledge travel faster than ever before."
+],
+[
+"Electric Cars",
+"Electric cars are often described as the future of transportation. They produce no exhaust while driving, which makes them attractive to cities struggling with pollution. However, their environmental impact depends heavily on how the electricity is generated. In countries that still rely on coal, the benefits are much smaller. Battery production also requires rare materials whose extraction can damage local ecosystems. As a result, many researchers believe that public transport and cycling should remain priorities alongside electric vehicles."
+],
+[
+"Bees and Farming",
+"Bees are essential for many of the crops that humans eat. As they move from flower to flower, they carry pollen that allows plants to produce fruit and seeds. In recent decades, bee populations have declined in many parts of the world. Scientists have identified several causes, including pesticides, disease, and the loss of natural habitats. Farmers and governments are now testing different solutions, such as planting wildflowers along fields and limiting the use of certain chemicals."
+],
+[
+"Remote Work",
+"Remote work grew rapidly in the last decade, especially in technology and finance. Many employees appreciate the flexibility and the time they save by not commuting. Companies, on the other hand, can reduce the cost of office space. Nevertheless, working from home has disadvantages as well. Some workers report feeling isolated, and managers sometimes find it harder to build trust within their teams. For this reason, a growing number of organizations have adopted hybrid models that combine both approaches."
+],
+[
+"Volcanoes",
+"Volcanoes form where molten rock from deep inside the Earth reaches the surface. Most of them are located along the edges of tectonic plates, where the crust is thinner or breaking apart. When pressure builds up underground, an eruption may release lava, ash, and gases into the atmosphere. Although eruptions can be extremely dangerous, volcanic soil is often very fertile. This explains why many communities have chosen to live near active volcanoes despite the obvious risks."
+],
+[
+"Learning Languages",
+"Learning a second language changes the way the brain works. People who regularly use two languages tend to be better at switching between tasks and ignoring irrelevant information. These advantages appear in children as well as in older adults. Some studies even suggest that bilingualism may delay the symptoms of certain diseases associated with aging. However, researchers emphasize that the benefits depend on how often both languages are actually used in daily life."
+],
+[
+"The Coffee Trade",
+"Coffee is one of the most traded agricultural products in the world. It grows mainly in tropical regions of Latin America, Africa, and Asia, where small farmers produce most of the global supply. Prices on international markets can change dramatically from one year to the next. When prices fall, many farmers struggle to cover their costs. Fair trade programs attempt to solve this problem by guaranteeing a minimum price and investing in local communities."
+],
+[
+"Museums Online",
+"Museums have traditionally relied on visitors coming through their doors. In recent years, however, many institutions have digitized their collections and published them online. This allows students and researchers to study rare objects without traveling long distances. Some critics argue that a screen can never replace the experience of seeing a painting in person. Still, digital access has made culture available to millions of people who would otherwise never have the opportunity."
+],
+[
+"Plastic in the Oceans",
+"Every year, millions of tons of plastic enter the oceans. Much of it comes from rivers that carry waste from cities toward the sea. Over time, sunlight and waves break plastic into tiny pieces known as microplastics. These particles are eaten by fish and other animals, and they eventually reach human food. Cleaning the oceans is extremely difficult, so most experts agree that the most effective solution is to reduce the amount of plastic produced in the first place."
+],
+[
+"Roman Roads",
+"The Romans built one of the most impressive road networks of the ancient world. Their roads connected distant provinces to the capital and allowed armies to move quickly. Engineers designed them with several layers of stone and gravel so that rainwater could drain away easily. Many of these routes were used for centuries after the empire collapsed. Today, some modern highways in Europe still follow the paths that Roman builders planned more than two thousand years ago."
+],
+[
+"Desert Plants",
+"Desert plants have developed remarkable strategies to survive with very little water. Many of them store water in thick leaves or stems, which allows them to live through long dry periods. Others have roots that spread widely just below the surface, so they can absorb rain quickly before it evaporates. Some species only open their pores at night, when temperatures are lower and less water is lost. These adaptations explain why deserts, although they look empty, actually support a surprising variety of plant life."
+],
+[
+"The Printing Press",
+"The printing press transformed the way information spread across Europe. Before its invention in the fifteenth century, books were copied by hand, which made them rare and extremely expensive. The German craftsman Johannes Gutenberg developed a system of movable metal letters that could be arranged and reused many times. As a result, printers were able to produce hundreds of copies in a short period. Within a few decades, printed books appeared in many cities, and literacy began to grow among people who had never owned a book before."
+],
+[
+"Urban Heat Islands",
+"Cities are often several degrees warmer than the countryside around them. This effect is known as an urban heat island, and it is caused mainly by concrete, asphalt, and buildings that absorb heat during the day. At night, these materials slowly release the stored energy, which keeps temperatures high. Higher temperatures increase the demand for air conditioning and can be dangerous for older people. To reduce the problem, some cities are planting more trees and painting roofs white so that they reflect sunlight instead of absorbing it."
+],
+[
+"Antibiotic Resistance",
+"Antibiotics are among the most important discoveries in the history of medicine. However, bacteria can gradually become resistant to these drugs when they are used too often or incorrectly. Each time a patient stops a treatment early, some bacteria may survive and pass their resistance to new generations. Doctors are now worried that common infections could once again become difficult to treat. For this reason, health organizations encourage people to take antibiotics only when they are prescribed and to complete the full course."
+],
+[
+"Coral Reefs",
+"Coral reefs cover a very small part of the ocean floor, yet they support a large share of all marine species. Corals are tiny animals that live in large colonies and build hard structures from calcium. They depend on algae that live inside their tissues and provide them with food. When the water becomes too warm, the corals expel these algae and turn white, a process called bleaching. If temperatures do not return to normal quickly, the corals may die and the entire reef can collapse."
+],
+[
+"Online Shopping",
+"Online shopping has changed the habits of consumers around the world. Customers can now compare prices in a few seconds and receive products at home within one or two days. This convenience, however, has consequences for traditional shops, many of which have struggled to attract visitors. Delivery services have also increased traffic in city centers, since vans make frequent stops to drop off small packages. Some experts suggest that local stores should combine physical and digital services to remain competitive."
+],
+[
+"The Human Microbiome",
+"The human body contains trillions of bacteria, most of which live in the digestive system. For a long time, scientists considered these microorganisms mainly as a source of disease. Recent research, however, has shown that many of them are essential for good health. They help us digest food, produce certain vitamins, and protect us against harmful microbes. Diet seems to play an important role in shaping this community, which is why researchers are studying how different foods affect the balance of bacteria in our bodies."
+],
+[
+"Wind Energy",
+"Wind energy has become one of the fastest growing sources of electricity in many countries. Modern turbines convert the movement of air into power without producing greenhouse gases. The best locations are usually open areas such as hills, coasts, or the sea, where the wind is strong and regular. Despite these advantages, wind farms face some opposition from local residents, who complain about noise and the impact on the landscape. Engineers are therefore developing quieter designs and placing more turbines offshore, far from populated areas."
+],
+[
+"Egyptian Hieroglyphs",
+"The ancient Egyptians developed one of the earliest writing systems in the world. Their script, known as hieroglyphics, combined pictures that represented objects with signs that represented sounds. Only a small group of trained scribes could read and write it, and they held an important position in society. For centuries after the civilization declined, nobody was able to understand these symbols. The discovery of the Rosetta Stone, which contained the same text in three scripts, finally allowed scholars to decode them."
+],
+[
+"Teenagers Online",
+"Social media platforms are now a central part of teenagers' daily lives. Young people use them to stay in contact with friends, share their interests, and discover new ideas. At the same time, psychologists have raised concerns about the effects of spending many hours online. Some studies have linked heavy use to poor sleep and lower concentration at school. Researchers agree, however, that the impact depends on how platforms are used, and that active communication is very different from passively scrolling through content."
+],
+[
+"Glaciers",
+"Glaciers are large masses of ice that form over many years as snow accumulates and becomes compressed. They move slowly downhill under their own weight, shaping valleys and carrying rocks over long distances. Today, most glaciers around the world are shrinking because of rising temperatures. This loss affects millions of people who depend on melting ice for drinking water and agriculture during dry seasons. Scientists monitor glaciers with satellites and field measurements to predict how quickly they will continue to disappear."
+],
+[
+"Team Sports",
+"Playing team sports offers children benefits that go beyond physical health. When they train and compete together, children learn to cooperate, follow rules, and accept defeat. Coaches often observe that young players become more confident as they take on responsibilities within the group. Regular exercise also improves sleep and helps students concentrate better in class. Nevertheless, experts warn that too much pressure to win can reduce enjoyment, so they recommend that adults focus on effort and improvement rather than results."
+],
+[
+"Electronic Waste",
+"Old phones and computers contain valuable metals such as gold, copper, and silver. Unfortunately, only a small share of electronic waste is collected and recycled properly. Much of it ends up in landfills, where toxic substances can leak into the soil and water. In some countries, discarded devices are exported and dismantled by hand in unsafe conditions. Several governments have introduced laws requiring manufacturers to take back old products, while companies are trying to design devices that are easier to repair and recycle."
+],
+[
+"The Placebo Effect",
+"A placebo is a treatment that contains no active ingredient, such as a sugar pill. Surprisingly, patients who receive a placebo often report that their symptoms improve. This happens because expectations can influence how the brain perceives pain and discomfort. The effect is particularly strong when the treatment is presented with confidence by a doctor. For this reason, new medicines are usually tested against a placebo, so that researchers can measure how much of the improvement comes from the drug itself rather than from belief."
+],
+[
+"Light Pollution",
+"Artificial light has transformed life after dark, but it has also created a problem that scientists call light pollution. In many cities, the night sky is so bright that most stars are no longer visible. Excessive lighting also disturbs animals that depend on darkness, such as birds that migrate at night and insects that are attracted to street lamps. Some studies suggest that it may even affect human sleep. Several towns have responded by installing lights that point downward and switch off automatically when streets are empty."
+],
+[
+"Fast Fashion",
+"Fast fashion refers to clothing that is produced quickly and sold at very low prices. Brands release new collections every few weeks, encouraging customers to buy more often. This model has made fashion affordable for millions of people, yet it carries serious costs. The industry consumes enormous amounts of water and generates large quantities of textile waste. In addition, many garments are made in factories where wages are low and working conditions are poor. Consumers are increasingly being encouraged to repair, exchange, or resell their clothes."
+],
+[
+"Disappearing Languages",
+"Linguists estimate that thousands of the world's languages are in danger of disappearing within this century. Many of them are spoken only by a small number of older people, while younger generations switch to dominant national languages. When a language dies, a unique way of describing the world is often lost with it. Communities are trying to reverse this trend by recording elderly speakers, creating dictionaries, and teaching the language in local schools. Technology has also helped, since short videos and online courses can reach learners anywhere."
+],
+[
+"Body Clocks",
+"Almost every living organism follows an internal rhythm that lasts roughly twenty-four hours. In humans, this biological clock controls when we feel sleepy, when our body temperature rises, and when certain hormones are released. Light is the most important signal that keeps the clock synchronized with the outside world. When people travel across several time zones, their internal rhythm no longer matches local time, a condition known as jet lag. Night shift workers face a similar challenge, which may explain why they report more health problems."
+],
+[
+"Citizen Science",
+"Citizen science projects invite members of the public to take part in real research. Volunteers may count birds in their gardens, measure rainfall, or classify galaxies in photographs taken by telescopes. Because thousands of people can participate at the same time, scientists are able to collect far more data than a single team could gather alone. Participants, in turn, learn about the scientific method and often develop a stronger interest in the environment. Critics point out that data quality varies, so most projects include careful checks."
+],
+[
+"Vertical Farming",
+"Vertical farming involves growing crops in stacked layers inside buildings rather than in open fields. Plants receive artificial light and carefully controlled amounts of water and nutrients. Supporters claim that this method uses far less land and water than traditional agriculture and allows food to be produced close to the people who eat it. However, the energy required for lighting and climate control is considerable, which makes many vertical farms expensive to run. At present, they mostly grow leafy vegetables and herbs rather than staple crops."
+],
+[
+"False News Online",
+"False information can spread online much faster than accurate news. Researchers have found that misleading stories often provoke strong emotions, such as anger or surprise, which encourage people to share them without checking the source. Social media algorithms may increase the problem by showing users content similar to what they have already liked. Some platforms now label suspicious posts or reduce their visibility. Educators argue, however, that the most lasting solution is to teach people how to evaluate sources and recognize manipulation."
+],
+[
+"Noise and Health",
+"Noise is often treated as a minor annoyance, but long-term exposure can have measurable effects on health. People who live near busy roads or airports are more likely to suffer from disturbed sleep and high blood pressure. Children in noisy schools may also find it harder to concentrate and to learn to read. Cities are trying to limit the problem by building barriers along highways, introducing quieter road surfaces, and restricting night flights. Planting trees can also help, although its effect is relatively small."
+],
+[
+"The Gig Economy",
+"The gig economy describes a labor market in which people work on short tasks rather than in permanent jobs. Drivers, couriers, and freelance designers often find work through digital platforms that connect them directly with customers. This arrangement offers flexibility, since workers can choose when and how much they work. On the other hand, many of them lack the protection that traditional employees enjoy, such as paid holidays, sick leave, and pensions. Several governments are now debating whether platform workers should be treated as employees."
+],
+[
+"Memory and Photographs",
+"Taking photographs seems like an obvious way to preserve memories. Surprisingly, some experiments suggest that it may have the opposite effect. In one study, museum visitors who photographed objects later remembered fewer details about them than visitors who simply looked. Researchers believe that people rely on the camera to store the information and therefore pay less attention themselves. The effect disappeared, however, when participants zoomed in on a specific detail, which suggests that the way we use a camera matters more than the camera itself."
+],
+[
+"Desalination",
+"Desalination is the process of removing salt from seawater to make it drinkable. In dry regions with limited rivers and lakes, it has become an important source of fresh water. Modern plants usually push water through special membranes at high pressure. The main drawbacks are the large amount of energy required and the salty waste that is returned to the sea, which can harm marine life near the plant. Engineers are therefore working on more efficient membranes and on ways to power the process with solar energy."
+],
+[
+"Rewilding",
+"Rewilding is an approach to conservation that aims to restore natural processes rather than manage every detail of an ecosystem. In practice, this may mean reintroducing large animals, such as wolves or beavers, that disappeared from a region long ago. These species can change their environment in important ways. Beavers, for example, build dams that create wetlands, slow down floods, and provide habitats for many other animals. Critics, especially farmers, worry about damage to crops and livestock, so successful projects usually involve local communities from the start."
+],
+[
+"Open-Plan Offices",
+"Open-plan offices were designed to encourage communication and teamwork by removing walls between employees. Companies also liked them because they reduce the cost of office space. However, research has produced disappointing results. In several studies, face-to-face conversations actually decreased after workers moved into open spaces, while the number of emails increased. Many employees complain about noise and a lack of privacy, which makes it difficult to focus on complex tasks. As a result, some organizations now combine open areas with quiet rooms for concentrated work."
+],
+[
+"Space Debris",
+"Thousands of satellites orbit the Earth, together with millions of smaller fragments left over from old missions. These objects travel at extremely high speeds, so even a tiny piece can seriously damage a working satellite. Each collision produces more fragments, which increases the risk of further accidents. Experts fear that certain orbits could eventually become too dangerous to use. Space agencies now require new satellites to leave their orbits at the end of their lives, and several companies are testing technologies designed to capture old debris."
+],
+[
+"Small Loans",
+"Microcredit programs provide very small loans to people who cannot obtain credit from traditional banks. The idea is that even a modest sum can help someone start a business, such as selling food or making clothes. Early projects reported impressive success, particularly among women in rural areas. Later studies, however, found that the effects on poverty were smaller than many had hoped. Most researchers now agree that microcredit can be useful, but only when it is combined with training, savings programs, and access to markets."
+],
+[
+"Handwriting and Learning",
+"As laptops and tablets have become common in classrooms, many students now take notes by typing rather than by hand. Typing is faster, so students are able to record more of what the teacher says. Nevertheless, several studies suggest that handwriting may lead to better understanding. Because writing by hand is slower, students must decide what is important and express ideas in their own words. This additional mental effort appears to help them remember the material later, especially when the content is conceptual."
+],
+[
+"Food Waste",
+"A surprisingly large share of the food produced in the world is never eaten. In poorer countries, much of it is lost before it reaches the market because of poor storage and transport. In richer countries, by contrast, most waste occurs in shops and households, where food is thrown away because it looks imperfect or has passed its date. Wasted food also means wasted water, land, and energy. Some supermarkets now sell imperfect vegetables at lower prices, and several cities collect food waste to produce energy."
+],
+[
+"Earthquake Engineering",
+"Earthquakes themselves rarely kill people directly; most deaths are caused by collapsing buildings. For this reason, engineers in earthquake zones design structures that can absorb and redistribute the energy of the ground's movement. Some modern buildings rest on flexible supports that allow the ground to move beneath them while the structure above remains relatively stable. Strict building codes have greatly reduced casualties in some countries. The main challenge is improving older buildings, which were constructed before these techniques were known."
+],
+[
+"Procrastination",
+"Almost everyone delays important tasks from time to time, but for some people procrastination becomes a serious problem. Psychologists argue that it is not simply a matter of laziness or poor time management. Instead, people often avoid tasks that make them feel anxious, bored, or uncertain. Putting the task off brings short-term relief, which reinforces the habit. Effective strategies include breaking large projects into smaller steps, setting specific deadlines, and removing distractions such as phones. Being kind to oneself after a delay also appears to help."
+],
+[
+"Tourism and Overcrowding",
+"Some of the world's most popular destinations now receive far more visitors than they can comfortably handle. Narrow streets become crowded, rents rise as apartments are converted into short-term rentals, and local residents move away. Several cities have introduced measures to limit the impact, such as entry fees for day visitors, restrictions on large cruise ships, and caps on new hotels. Tourism remains an essential source of income, however, so authorities must balance economic benefits against the quality of life of the people who live there."
+],
+[
+"Plant Communication",
+"Plants cannot move or make sounds that we can hear, yet they are able to respond to their environment in sophisticated ways. When some plants are attacked by insects, they release chemicals into the air. Nearby plants detect these signals and begin producing substances that make their leaves less attractive to the insects. Underground, roots are often connected by networks of fungi that transport water and nutrients between plants. Scientists still debate how these exchanges should be described, but they clearly challenge the idea that plants live in isolation."
+],
+[
+"Universal Basic Income",
+"A universal basic income is a regular payment that every adult receives from the government, regardless of whether they work. Supporters argue that it would reduce poverty, simplify welfare systems, and give people more freedom to train or start businesses. Critics worry about the enormous cost and fear that some people might stop working. Several small trials have been carried out in different countries. Most found that recipients did not significantly reduce their working hours, although the trials were too short to show long-term effects."
+],
+[
+"The Science of Habits",
+"Habits are behaviors that we repeat so often that they become almost automatic. According to psychologists, a habit usually consists of three parts: a cue that triggers the behavior, the routine itself, and a reward that makes us want to repeat it. Because habits are stored in parts of the brain that require little conscious effort, they are difficult to break. Instead of relying on willpower, experts recommend changing the environment, for example by keeping snacks out of sight or placing running shoes next to the bed."
+],
+[
+"Ocean Currents",
+"Ocean currents move enormous quantities of water around the planet and play a major role in regulating the climate. Warm currents carry heat from the tropics toward the poles, which explains why some coastal regions enjoy milder winters than others at the same latitude. These movements are driven by wind, differences in temperature, and differences in salt content. Scientists are concerned that melting ice could add so much fresh water to the oceans that some currents slow down, with consequences for weather patterns far away."
+]
+];
+const FIB = [
+[
+"The new library is {easily} accessible by public transport.",
+"adv",
+"tra be e un aggettivo serve un avverbio in -ly",
+"between be and an adjective you need an -ly adverb"
+],
+[
+"The students {quickly} finished the exam and left the room.",
+"adv",
+"tra soggetto e verbo serve un avverbio",
+"between subject and verb you need an adverb",
+{
+"keep": 4
+}
+],
+[
+"The results of the survey were {surprisingly} positive.",
+"adv",
+"tra be e un aggettivo serve un avverbio in -ly",
+"between be and an adjective you need an -ly adverb"
+],
+[
+"She {carefully} checked every figure in the report.",
+"adv",
+"tra soggetto e verbo serve un avverbio",
+"between subject and verb you need an adverb"
+],
+[
+"Prices have risen {steadily} since January.",
+"adv",
+"dopo il verbo, per dire come: avverbio. steady diventa steadily",
+"after the verb, to say how: adverb. steady becomes steadily"
+],
+[
+"The museum is {currently} closed for renovation.",
+"adv",
+"tra be e un aggettivo serve un avverbio",
+"between be and an adjective you need an adverb"
+],
+[
+"The new policy was {widely} criticized by experts.",
+"adv",
+"tra be e un participio serve un avverbio",
+"between be and a past participle you need an adverb"
+],
+[
+"He {rarely} goes to the cinema these days.",
+"adv",
+"avverbio di frequenza tra soggetto e verbo",
+"frequency adverb between subject and verb"
+],
+[
+"The water in the lake was {extremely} cold.",
+"adv",
+"prima di un aggettivo, per rinforzarlo: avverbio",
+"before an adjective, to make it stronger: adverb"
+],
+[
+"The committee will announce its {decision} next week.",
+"noun",
+"dopo its serve un nome",
+"after its you need a noun"
+],
+[
+"There has been a sharp {increase} in housing prices.",
+"noun",
+"dopo a + aggettivo serve un nome",
+"after a + adjective you need a noun"
+],
+[
+"Good {communication} is essential in any team.",
+"noun",
+"soggetto della frase: nome",
+"subject of the sentence: noun"
+],
+[
+"The {majority} of students passed the test.",
+"noun",
+"tra the e of serve un nome",
+"between the and of you need a noun"
+],
+[
+"Her {knowledge} of history is impressive.",
+"noun",
+"dopo her serve un nome, non numerabile",
+"after her you need a noun (uncountable)"
+],
+[
+"The company's {employees} work from home on Fridays.",
+"noun_pl",
+"dopo il genitivo il nome; plurale perché il verbo è work",
+"after the possessive you need a noun; plural because the verb is work"
+],
+[
+"Several {species} of birds live in this forest.",
+"noun_pl",
+"species è uguale al singolare e al plurale",
+"species has the same form in singular and plural"
+],
+[
+"The museum offers free {entry} on Sundays.",
+"noun",
+"dopo un aggettivo serve un nome",
+"after an adjective you need a noun"
+],
+[
+"It was a {difficult} decision for the whole family.",
+"adj",
+"tra a e un nome serve un aggettivo",
+"between a and a noun you need an adjective"
+],
+[
+"The city is famous for its {historic} buildings.",
+"adj",
+"tra its e un nome serve un aggettivo",
+"between its and a noun you need an adjective"
+],
+[
+"Living near the sea can be very {relaxing}.",
+"adj",
+"dopo very serve un aggettivo",
+"after very you need an adjective"
+],
+[
+"The instructions were {clear} and easy to follow.",
+"adj",
+"dopo were, coordinato con easy: aggettivo",
+"after were, paired with easy: adjective"
+],
+[
+"This is the {largest} lake in the country.",
+"sup",
+"the ... in the country: superlativo",
+"the ... in the country: superlative"
+],
+[
+"Trains are usually {faster} than buses in this region.",
+"comp",
+"prima di than serve un comparativo",
+"before than you need a comparative"
+],
+[
+"She is {responsible} for the marketing team.",
+"adj",
+"be + aggettivo + for",
+"be + adjective + for"
+],
+[
+"After {finishing} her degree, she moved to London.",
+"ing",
+"dopo una preposizione il verbo va in -ing",
+"after a preposition the verb takes -ing"
+],
+[
+"He is interested in {studying} medicine.",
+"ing",
+"dopo in il verbo va in -ing",
+"after in the verb takes -ing"
+],
+[
+"The bridge was {built} in the nineteenth century.",
+"pp",
+"passivo: was + participio",
+"passive: was + past participle",
+{
+"keep": 3
+}
+],
+[
+"Yesterday we {visited} an old castle near the coast.",
+"past",
+"yesterday: past simple",
+"yesterday: past simple"
+],
+[
+"The company has {grown} rapidly over the past year.",
+"pp",
+"has + participio (grow, grew, grown)",
+"has + past participle (grow, grew, grown)"
+],
+[
+"She {decided} to change her career last spring.",
+"past",
+"last spring: past simple",
+"last spring: past simple"
+],
+[
+"Scientists {believe} that the climate is changing faster than expected.",
+"pres",
+"soggetto plurale al presente: senza -s",
+"plural subject in the present: no -s"
+],
+[
+"The concert was {postponed} because of the rain.",
+"pp",
+"passivo: was + participio",
+"passive: was + past participle"
+],
+[
+"Regular exercise can {improve} your mood.",
+"base",
+"dopo can il verbo va alla forma base",
+"after can the verb is in the base form"
+],
+[
+"Many people {prefer} to travel by train.",
+"pres",
+"soggetto plurale al presente: senza -s",
+"plural subject in the present: no -s"
+],
+[
+"The teacher {explained} the problem again because nobody understood.",
+"past",
+"nobody understood è al passato: anche questo",
+"nobody understood is past, so this is too"
+],
+[
+"We stayed inside {because} it was raining heavily.",
+"conj",
+"introduce la causa",
+"it introduces the reason"
+],
+[
+"{Although} it was late, the shop was still open.",
+"conj",
+"introduce un contrasto, seguito da soggetto e verbo",
+"it introduces a contrast, followed by subject and verb"
+],
+[
+"The student {whose} project won the prize is from Spain.",
+"rel",
+"possesso: whose",
+"possession: whose"
+],
+[
+"I have lived in this city {since} 2019.",
+"prep",
+"present perfect + data di inizio: since",
+"present perfect + starting point: since"
+],
+[
+"The government plans to {reduce} taxes for small businesses.",
+"base",
+"dopo to il verbo va alla forma base",
+"after to the verb is in the base form",
+{
+"keep": 3
+}
+],
+[
+"The museum was {completely} renovated last year.",
+"adv",
+"tra be e un participio serve un avverbio in -ly",
+"between be and a past participle you need an -ly adverb"
+],
+[
+"She {usually} takes the train to work.",
+"adv",
+"avverbio di frequenza tra soggetto e verbo",
+"frequency adverb between subject and verb"
+],
+[
+"The new software is {relatively} easy to use.",
+"adv",
+"prima di un aggettivo serve un avverbio",
+"before an adjective you need an adverb"
+],
+[
+"Temperatures dropped {sharply} during the night.",
+"adv",
+"dopo il verbo, per dire come: avverbio",
+"after the verb, to say how: adverb"
+],
+[
+"The researchers {regularly} updated their data.",
+"adv",
+"tra soggetto e verbo serve un avverbio",
+"between subject and verb you need an adverb"
+],
+[
+"The project was {finally} completed in May.",
+"adv",
+"tra be e un participio serve un avverbio",
+"between be and a past participle you need an adverb"
+],
+[
+"The town is {heavily} dependent on tourism.",
+"adv",
+"prima di un aggettivo serve un avverbio. heavy diventa heavily",
+"before an adjective you need an adverb. heavy becomes heavily"
+],
+[
+"He {suddenly} realized that he had made a mistake.",
+"adv",
+"tra soggetto e verbo serve un avverbio",
+"between subject and verb you need an adverb"
+],
+[
+"The {growth} of the city created new problems.",
+"noun",
+"tra the e of serve un nome (grow, growth)",
+"between the and of you need a noun (grow, growth)"
+],
+[
+"She showed great {patience} with the children.",
+"noun",
+"dopo un aggettivo serve un nome",
+"after an adjective you need a noun"
+],
+[
+"The {government} announced new measures yesterday.",
+"noun",
+"soggetto della frase: nome",
+"subject of the sentence: noun"
+],
+[
+"There is a strong {connection} between diet and health.",
+"noun",
+"dopo a + aggettivo serve un nome",
+"after a + adjective you need a noun"
+],
+[
+"Many {scientists} agree that the climate is changing.",
+"noun_pl",
+"dopo many il nome va al plurale",
+"after many the noun is plural"
+],
+[
+"The company reported a large {profit} this year.",
+"noun",
+"dopo a + aggettivo serve un nome",
+"after a + adjective you need a noun"
+],
+[
+"The {importance} of sleep is often underestimated.",
+"noun",
+"tra the e of serve un nome",
+"between the and of you need a noun"
+],
+[
+"Several {countries} have signed the agreement.",
+"noun_pl",
+"dopo several il nome va al plurale (country, countries)",
+"after several the noun is plural (country, countries)"
+],
+[
+"The instructions were more {complicated} than I expected.",
+"adj",
+"more + aggettivo + than",
+"more + adjective + than"
+],
+[
+"It was a {beautiful} morning in early spring.",
+"adj",
+"tra a e un nome serve un aggettivo",
+"between a and a noun you need an adjective"
+],
+[
+"The city has an {efficient} public transport system.",
+"adj",
+"tra an e un nome serve un aggettivo",
+"between an and a noun you need an adjective"
+],
+[
+"Fresh vegetables are {essential} for a healthy diet.",
+"adj",
+"be + aggettivo + for",
+"be + adjective + for"
+],
+[
+"This is the most {expensive} hotel in town.",
+"adj",
+"the most + aggettivo: superlativo",
+"the most + adjective: superlative"
+],
+[
+"Life in the countryside is {quieter} than in the city.",
+"comp",
+"prima di than serve un comparativo (quiet, quieter)",
+"before than you need a comparative (quiet, quieter)"
+],
+[
+"The movie was so {boring} that I fell asleep.",
+"adj",
+"so + aggettivo + that",
+"so + adjective + that"
+],
+[
+"She felt {nervous} before the interview.",
+"adj",
+"dopo feel serve un aggettivo",
+"after feel you need an adjective"
+],
+[
+"Before {leaving} the house, check that the windows are closed.",
+"ing",
+"dopo una preposizione il verbo va in -ing",
+"after a preposition the verb takes -ing"
+],
+[
+"She is good at {solving} complex problems.",
+"ing",
+"dopo at il verbo va in -ing",
+"after at the verb takes -ing"
+],
+[
+"The letter was {written} by a famous author.",
+"pp",
+"passivo: was + participio (write, wrote, written)",
+"passive: was + past participle (write, wrote, written)"
+],
+[
+"Last summer we {traveled} around Portugal.",
+"past",
+"last summer: past simple (ortografia americana: traveled)",
+"last summer: past simple (American spelling: traveled)"
+],
+[
+"The population has {increased} rapidly since 2000.",
+"pp",
+"has + participio",
+"has + past participle"
+],
+[
+"Many students {struggle} with time management.",
+"pres",
+"soggetto plurale al presente: senza -s",
+"plural subject in the present: no -s"
+],
+[
+"You should {consider} all the options before deciding.",
+"base",
+"dopo should il verbo va alla forma base",
+"after should the verb is in the base form"
+],
+[
+"The museum {opened} in 1995.",
+"past",
+"una data passata: past simple",
+"a past date: past simple"
+],
+[
+"They have {chosen} a new leader.",
+"pp",
+"have + participio (choose, chose, chosen)",
+"have + past participle (choose, chose, chosen)"
+],
+[
+"She wants to {study} abroad next year.",
+"base",
+"dopo to il verbo va alla forma base",
+"after to the verb is in the base form"
+],
+[
+"{Despite} the rain, the match continued.",
+"prep",
+"introduce un contrasto ed è seguito da un nome, non da una frase",
+"it introduces a contrast and is followed by a noun, not a clause"
+],
+[
+"I will call you {when} I arrive at the station.",
+"conj",
+"introduce un momento",
+"it introduces a time"
+],
+[
+"The book {which} you lent me was fascinating.",
+"rel",
+"si riferisce a una cosa: which",
+"it refers to a thing: which"
+],
+[
+"She has worked here {for} ten years.",
+"prep",
+"present perfect + durata: for",
+"present perfect + length of time: for"
+],
+[
+"{Unless} you hurry, you will miss the bus.",
+"conj",
+"significa se non",
+"it means if not"
+],
+[
+"The results were promising. {However}, more research is needed.",
+"link",
+"inizio frase con virgola, contrasto con la frase prima",
+"start of sentence with a comma, contrast with the previous one"
+],
+[
+"The new treatment {significantly} reduced the risk of infection.",
+"adv",
+"tra soggetto e verbo serve un avverbio in -ly",
+"between subject and verb you need an -ly adverb"
+],
+[
+"The two studies reached {entirely} different conclusions.",
+"adv",
+"prima di un aggettivo serve un avverbio",
+"before an adjective you need an adverb"
+],
+[
+"Online sales have grown {considerably} in recent years.",
+"adv",
+"dopo il verbo, per dire quanto: avverbio",
+"after the verb, to say how much: adverb"
+],
+[
+"The village is {largely} dependent on fishing.",
+"adv",
+"prima di un aggettivo serve un avverbio",
+"before an adjective you need an adverb"
+],
+[
+"The report was {poorly} written and hard to follow.",
+"adv",
+"tra be e un participio serve un avverbio",
+"between be and a past participle you need an adverb"
+],
+[
+"Most of the evidence {strongly} supports the theory.",
+"adv",
+"tra soggetto e verbo serve un avverbio",
+"between subject and verb you need an adverb"
+],
+[
+"The disease mainly affects {elderly} patients.",
+"adj",
+"prima di un nome serve un aggettivo. elderly finisce in -ly ma è un aggettivo",
+"before a noun you need an adjective. elderly ends in -ly but is an adjective"
+],
+[
+"The situation became {increasingly} complex over time.",
+"adv",
+"prima di un aggettivo serve un avverbio",
+"before an adjective you need an adverb"
+],
+[
+"The company {eventually} agreed to pay compensation.",
+"adv",
+"tra soggetto e verbo serve un avverbio. eventually vuol dire alla fine, non eventualmente",
+"between subject and verb you need an adverb. eventually means in the end"
+],
+[
+"The bridge was {temporarily} closed after the storm.",
+"adv",
+"tra be e un participio serve un avverbio",
+"between be and a past participle you need an adverb"
+],
+[
+"Children learn languages {remarkably} fast.",
+"adv",
+"prima di un altro avverbio serve un avverbio",
+"before another adverb you need an adverb"
+],
+[
+"The data were {carefully} analyzed by two independent teams.",
+"adv",
+"tra be e un participio serve un avverbio",
+"between be and a past participle you need an adverb"
+],
+[
+"Prices fell {dramatically} after the announcement.",
+"adv",
+"dopo il verbo, per dire come: avverbio",
+"after the verb, to say how: adverb"
+],
+[
+"He spoke {confidently} about his research.",
+"adv",
+"dopo il verbo, per dire come: avverbio",
+"after the verb, to say how: adverb"
+],
+[
+"The plan was {originally} designed for a smaller city.",
+"adv",
+"tra be e un participio serve un avverbio",
+"between be and a past participle you need an adverb"
+],
+[
+"The {absence} of clear rules created confusion.",
+"noun",
+"tra the e of serve un nome (absent, absence)",
+"between the and of you need a noun (absent, absence)"
+],
+[
+"Climate change is a serious {threat} to coastal cities.",
+"noun",
+"dopo a + aggettivo serve un nome",
+"after a + adjective you need a noun"
+],
+[
+"The study is based on the {assumption} that people act rationally.",
+"noun",
+"tra the e that serve un nome (assume, assumption)",
+"between the and that you need a noun (assume, assumption)"
+],
+[
+"Lack of sleep can have serious {consequences} for health.",
+"noun_pl",
+"dopo un aggettivo, senza articolo: nome plurale",
+"after an adjective with no article: plural noun"
+],
+[
+"The {survey} was completed by more than five hundred students.",
+"noun",
+"soggetto della frase: nome",
+"subject of the sentence: noun"
+],
+[
+"There is growing {evidence} that exercise protects the brain.",
+"noun",
+"dopo un aggettivo serve un nome, non numerabile",
+"after an adjective you need a noun (uncountable)"
+],
+[
+"The museum attracts a large number of {visitors} every summer.",
+"noun_pl",
+"a number of + nome plurale",
+"a number of + plural noun"
+],
+[
+"Her {ability} to stay calm impressed everyone.",
+"noun",
+"dopo her serve un nome (able, ability)",
+"after her you need a noun (able, ability)"
+],
+[
+"The {purpose} of the meeting was to discuss the budget.",
+"noun",
+"tra the e of serve un nome",
+"between the and of you need a noun"
+],
+[
+"The project received {funding} from the European Union.",
+"noun",
+"dopo il verbo, oggetto: nome",
+"after the verb, the object: noun"
+],
+[
+"The {phenomenon} was first described in the nineteenth century.",
+"noun",
+"dopo the, soggetto singolare (was): phenomenon, non phenomena",
+"after the, singular subject (was): phenomenon, not phenomena"
+],
+[
+"There was a significant {difference} between the two groups.",
+"noun",
+"dopo a + aggettivo serve un nome",
+"after a + adjective you need a noun"
+],
+[
+"The {debate} over nuclear energy continues today.",
+"noun",
+"soggetto della frase: nome",
+"subject of the sentence: noun"
+],
+[
+"Several {criteria} were used to select the participants.",
+"noun_pl",
+"dopo several il plurale; criterion fa criteria",
+"after several, plural; criterion becomes criteria"
+],
+[
+"Public {opinion} changed quickly after the scandal.",
+"noun",
+"dopo un aggettivo serve un nome",
+"after an adjective you need a noun"
+],
+[
+"The plan seemed {reasonable} to most of the board.",
+"adj",
+"dopo seem serve un aggettivo",
+"after seem you need an adjective"
+],
+[
+"Many people are {reluctant} to change their habits.",
+"adj",
+"be + aggettivo + to",
+"be + adjective + to"
+],
+[
+"The proposal is not financially {feasible} at the moment.",
+"adj",
+"dopo un avverbio, con be: aggettivo",
+"after an adverb, with be: adjective"
+],
+[
+"The instructions were {vague} and confusing.",
+"adj",
+"coordinato con confusing: aggettivo",
+"paired with confusing: adjective"
+],
+[
+"Clean water is a {basic} human right.",
+"adj",
+"tra a e un nome serve un aggettivo",
+"between a and a noun you need an adjective"
+],
+[
+"The city needs a more {sustainable} transport system.",
+"adj",
+"more + aggettivo + nome",
+"more + adjective + noun"
+],
+[
+"Rents in the center are far {higher} than in the suburbs.",
+"comp",
+"far + comparativo + than",
+"far + comparative + than"
+],
+[
+"This is one of the {oldest} universities in Europe.",
+"sup",
+"one of the + superlativo + nome plurale",
+"one of the + superlative + plural noun"
+],
+[
+"The results were {consistent} with earlier studies.",
+"adj",
+"be + aggettivo + with",
+"be + adjective + with"
+],
+[
+"The second experiment was even more {successful} than the first.",
+"adj",
+"more + aggettivo + than",
+"more + adjective + than"
+],
+[
+"Smoking is {harmful} to almost every organ in the body.",
+"adj",
+"be + aggettivo + to",
+"be + adjective + to"
+],
+[
+"The town has a {diverse} population.",
+"adj",
+"tra a e un nome serve un aggettivo",
+"between a and a noun you need an adjective"
+],
+[
+"The task was {easier} than we had expected.",
+"comp",
+"prima di than serve un comparativo (easy, easier)",
+"before than you need a comparative (easy, easier)"
+],
+[
+"The film received {positive} reviews from critics.",
+"adj",
+"prima di un nome serve un aggettivo",
+"before a noun you need an adjective"
+],
+[
+"Researchers are {aware} of the limits of their method.",
+"adj",
+"be + aggettivo + of",
+"be + adjective + of"
+],
+[
+"Instead of {driving}, more people now cycle to work.",
+"ing",
+"dopo instead of il verbo va in -ing",
+"after instead of the verb takes -ing"
+],
+[
+"He apologized for {arriving} late.",
+"ing",
+"dopo for il verbo va in -ing",
+"after for the verb takes -ing"
+],
+[
+"She succeeded in {convincing} the board.",
+"ing",
+"dopo in il verbo va in -ing",
+"after in the verb takes -ing"
+],
+[
+"The rules were {changed} without any warning.",
+"pp",
+"passivo: were + participio",
+"passive: were + past participle"
+],
+[
+"The results have not yet been {published}.",
+"pp",
+"been + participio: passivo",
+"been + past participle: passive"
+],
+[
+"By the time we arrived, the film had already {begun}.",
+"pp",
+"had + participio (begin, began, begun)",
+"had + past participle (begin, began, begun)"
+],
+[
+"Over two million people have {visited} the exhibition.",
+"pp",
+"have + participio",
+"have + past participle"
+],
+[
+"Last year the company {hired} fifty new engineers.",
+"past",
+"last year: past simple",
+"last year: past simple"
+],
+[
+"In 2010 the government {introduced} a new tax.",
+"past",
+"una data passata: past simple",
+"a past date: past simple"
+],
+[
+"The war {lasted} more than five years.",
+"past",
+"fatto concluso nel passato: past simple",
+"finished event in the past: past simple"
+],
+[
+"She {taught} mathematics for twenty years before retiring.",
+"past",
+"teach, taught, taught: past simple irregolare",
+"teach, taught, taught: irregular past simple"
+],
+[
+"Most experts {agree} that the problem is serious.",
+"pres",
+"soggetto plurale al presente: senza -s",
+"plural subject in the present: no -s"
+],
+[
+"The study {suggests} that diet affects mood.",
+"pres",
+"soggetto singolare al presente: -s",
+"singular subject in the present: add -s"
+],
+[
+"Each student {receives} a certificate at the end.",
+"pres",
+"each + verbo singolare: -s",
+"each + singular verb: add -s"
+],
+[
+"Young children need to {develop} basic social skills.",
+"base",
+"dopo need to: forma base",
+"after need to: base form"
+],
+[
+"The new law will {protect} workers from unfair dismissal.",
+"base",
+"dopo will: forma base",
+"after will: base form"
+],
+[
+"We must {ensure} that every child has access to education.",
+"base",
+"dopo must: forma base",
+"after must: base form"
+],
+[
+"The goal is to {encourage} people to recycle more.",
+"base",
+"dopo to: forma base",
+"after to: base form"
+],
+[
+"Too much screen time may {affect} children's sleep.",
+"base",
+"dopo may: forma base. affect è il verbo, effect è il nome",
+"after may: base form. affect is the verb, effect is the noun"
+],
+[
+"{Whereas} older people prefer newspapers, young people read news online.",
+"conj",
+"mette a confronto due frasi",
+"it compares two clauses"
+],
+[
+"The project failed {because} of a lack of funding.",
+"prep",
+"because of + nome: introduce la causa",
+"because of + noun: it introduces the reason"
+],
+[
+"The data were incomplete. {Therefore}, the results must be treated with caution.",
+"link",
+"inizio frase con virgola: introduce una conseguenza",
+"start of sentence with a comma: it introduces a consequence"
+],
+[
+"The village, {which} lies at the foot of the mountain, has only two shops.",
+"rel",
+"relativa tra virgole riferita a una cosa: which, mai that",
+"non-defining clause about a thing: which, never that"
+],
+[
+"The scientist {who} discovered the virus won an award.",
+"rel",
+"si riferisce a una persona: who",
+"it refers to a person: who"
+],
+[
+"The museum is closed {during} the winter months.",
+"prep",
+"during + periodo di tempo",
+"during + period of time"
+],
+[
+"{Although} the plan was expensive, it was approved.",
+"conj",
+"contrasto seguito da soggetto e verbo",
+"contrast followed by subject and verb"
+],
+[
+"She speaks three languages, {including} Japanese.",
+"prep",
+"introduce un esempio da un gruppo",
+"it introduces an example from a group"
+],
+[
+"The experiment was repeated {twice} to confirm the results.",
+"adv",
+"dopo il verbo, quante volte: avverbio",
+"after the verb, how many times: adverb"
+],
+[
+"Neither the students {nor} the teachers liked the new schedule.",
+"conj",
+"neither ... nor",
+"neither ... nor"
+],
+[
+"The test was difficult, {but} most students passed.",
+"conj",
+"dopo la virgola, contrasto tra due frasi",
+"after the comma, contrast between two clauses"
+],
+[
+"Research on this topic is still {limited}.",
+"adj",
+"dopo be + still serve un aggettivo",
+"after be + still you need an adjective"
+],
+[
+"The factory produces {thousands} of cars every year.",
+"noun_pl",
+"thousands of: nome plurale",
+"thousands of: plural noun"
+],
+[
+"The doctor gave her some useful {advice}.",
+"noun",
+"advice non è numerabile: niente -s",
+"advice is uncountable: no -s"
+]
+];
+
+const T = {
+  it: {
+    title: "Lettura DET",
+    sub: "Read and Complete (3 minuti a testo) e Fill in the Blanks (20 secondi a frase), con correzione immediata e spiegazione.",
+    passage: "Testo", sentence: "Frase", of: "di", time: "Tempo", rightSoFar: "Giuste finora",
+    rcHint: "Ogni quadratino è una lettera. Invio passa alla parola successiva. Prima passata: le parole facili senza fermarti. Seconda: le difficili. Terza: rileggi per il senso e riempi le caselle vuote.",
+    rcSubmit: "Invia il testo", rcSkip: "Cambia testo", rcNext: "Testo successivo", rcAgain: "Ricomincia i testi",
+    fbHint: "Nei primi 3 secondi decidi che parte del discorso serve, poi scrivi subito la parola. Meglio un tentativo che una casella vuota.",
+    fbSubmit: "Invia", fbNext: "Frase successiva", fbNewSet: "Nuova serie da 10",
+    session: "Questa sessione", stEmpty: "Caselle vuote", stSpell: "Errori di ortografia",
+    logEmpty: "Le parole che sbagli compariranno qui, con la versione corretta.",
+    copy: "Copia il riepilogo", restart: "Azzera la sessione", copied: "Copiato",
+    rights: "Tutti i diritti riservati.",
+    disclaimer: "Esercizi originali scritti nello stile del Duolingo English Test, con ortografia americana. Pagina non ufficiale, non affiliata a Duolingo.",
+    rcScore: (r, t) => `${r} parole giuste su ${t}`, timeUsed: u => `Tempo usato: ${u} su 3:00.`,
+    tEmpty: "Vuote", tEnd: "Desinenza", tSpell: "Ortografia", tWrong: "Parola sbagliata",
+    emptyTag: "vuota", endTag: "desinenza", spellTag: "ortografia",
+    right: "Giusta", needed: "serviva", wrote: w => `Hai scritto “${w}”`, leftEmpty: "Casella lasciata vuota",
+    answer: "Risposta", posLbl: "Tipo di parola",
+    sumTitle: "Lettura DET", words: "parole",
+    pos: { adv: "avverbio", noun: "nome", noun_pl: "nome plurale", adj: "aggettivo", comp: "comparativo", sup: "superlativo", ing: "verbo in -ing", pp: "participio passato", past: "past simple", pres: "verbo al presente", base: "verbo alla forma base", conj: "congiunzione", rel: "pronome relativo", prep: "preposizione", link: "connettivo" },
+    sumWrote: "scritto", sumNeeded: "serviva", errs: "Errori",
+    planSummary: "Hai un piano dalla tua AI?", planApply: "Applica",
+    planHelp: "Incolla il codice che ti ha dato la tua AI, per esempio rc=2&fb=10 (2 testi di Read and Complete e 10 frasi di Fill in the Blanks). Applicarlo azzera la sessione.",
+    planText: (p, a, b) => "Piano della tua AI: " + [p.rc ? `Read and Complete ${Math.min(a, p.rc)}/${p.rc} testi` : "", p.fb ? `Fill in the Blanks ${Math.min(b, p.fb)}/${p.fb} frasi` : ""].filter(Boolean).join(", ") + ".",
+    planDone: "Piano completato. Copia il riepilogo e incollalo nella chat con la tua AI.", planBad: "Codice non valido. Esempio: rc=2&fb=10", planLine: "Piano"
+  },
+  en: {
+    title: "DET Reading",
+    sub: "Read and Complete (3 minutes per text) and Fill in the Blanks (20 seconds per sentence), with instant correction and explanations.",
+    passage: "Text", sentence: "Sentence", of: "of", time: "Time", rightSoFar: "Correct so far",
+    rcHint: "Each box is one letter. Enter moves to the next word. First pass: the easy words without stopping. Second: the hard ones. Third: reread for meaning and fill the empty boxes.",
+    rcSubmit: "Submit text", rcSkip: "Change text", rcNext: "Next text", rcAgain: "Start the texts again",
+    fbHint: "In the first 3 seconds decide which part of speech you need, then type the word. A guess is better than an empty box.",
+    fbSubmit: "Submit", fbNext: "Next sentence", fbNewSet: "New set of 10",
+    session: "This session", stEmpty: "Empty boxes", stSpell: "Spelling mistakes",
+    logEmpty: "Words you get wrong will appear here, with the correct version.",
+    copy: "Copy summary", restart: "Reset session", copied: "Copied",
+    rights: "All rights reserved.",
+    disclaimer: "Original exercises written in the style of the Duolingo English Test, with American spelling. Unofficial page, not affiliated with Duolingo.",
+    rcScore: (r, t) => `${r} of ${t} words correct`, timeUsed: u => `Time used: ${u} of 3:00.`,
+    tEmpty: "Empty", tEnd: "Ending", tSpell: "Spelling", tWrong: "Wrong word",
+    emptyTag: "empty", endTag: "ending", spellTag: "spelling",
+    right: "Correct", needed: "needed", wrote: w => `You wrote “${w}”`, leftEmpty: "Box left empty",
+    answer: "Answer", posLbl: "Word type",
+    sumTitle: "DET Reading", words: "words",
+    pos: { adv: "adverb", noun: "noun", noun_pl: "plural noun", adj: "adjective", comp: "comparative", sup: "superlative", ing: "-ing form", pp: "past participle", past: "past simple", pres: "present tense verb", base: "base form of the verb", conj: "conjunction", rel: "relative pronoun", prep: "preposition", link: "linking word" },
+    sumWrote: "wrote", sumNeeded: "needed", errs: "Errors",
+    planSummary: "Got a plan from your AI?", planApply: "Apply",
+    planHelp: "Paste the code your AI gave you, for example rc=2&fb=10 (2 Read and Complete texts and 10 Fill in the Blanks sentences). Applying it resets the session.",
+    planText: (p, a, b) => "Your AI's plan: " + [p.rc ? `Read and Complete ${Math.min(a, p.rc)}/${p.rc} texts` : "", p.fb ? `Fill in the Blanks ${Math.min(b, p.fb)}/${p.fb} sentences` : ""].filter(Boolean).join(", ") + ".",
+    planDone: "Plan complete. Copy the summary and paste it into the chat with your AI.", planBad: "Invalid code. Example: rc=2&fb=10", planLine: "Plan"
+  }
+};
+let lang = null;
+try { lang = localStorage.getItem("det-lang"); } catch (e) {}
+if (lang !== "it" && lang !== "en") lang = (navigator.language || "").toLowerCase().startsWith("it") ? "it" : "en";
+const t = k => T[lang][k];
+
+const $ = id => document.getElementById(id);
+function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function fmt(s) { s = Math.max(s, 0); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); }
+function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+function stem(w) { for (const suf of ["ies", "ing", "ed", "es", "er", "ly", "s", "d"]) if (w.length > suf.length + 2 && w.endsWith(suf)) return w.slice(0, -suf.length); return w; }
+function lev(a, b) {
+  const d = Array.from({ length: a.length + 1 }, (_, i) => [i]);
+  for (let j = 1; j <= b.length; j++) d[0][j] = j;
+  for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++)
+    d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+  return d[a.length][b.length];
+}
+// tipo di errore: vuota, desinenza, ortografia, parola sbagliata
+function kind(target, full, typed) {
+  if (!typed) return "empty";
+  if (stem(full) === stem(target)) return "end";
+  if (target.length > 3 && lev(full, target) <= 2) return "spell";
+  return "wrong";
+}
+
+let rcLog = [], fbLog = [];
+
+// ---------- READ AND COMPLETE ----------
+const RC_TIME = 180, MAX_GAPS = 18;
+function seenSet() { try { return new Set(JSON.parse(localStorage.getItem("det-rc-seen") || "[]")); } catch (e) { return new Set(); } }
+function markSeen(title) { try { const s = seenSet(); s.add(title); localStorage.setItem("det-rc-seen", JSON.stringify([...s])); } catch (e) {} }
+function freshOrder() {
+  const seen = seenSet(), idx = PASSAGES.map((_, i) => i);
+  return [...shuffle(idx.filter(i => !seen.has(PASSAGES[i][0]))), ...shuffle(idx.filter(i => seen.has(PASSAGES[i][0])))];
+}
+let rcOrder = freshOrder(), rcPos = 0, rcGaps = [], rcTick = null, rcLeft = RC_TIME, rcDone = false, rcStarted = false;
+
+function boxesHTML(id, prefix, n) {
+  let h = prefix.split("").map(c => `<span class="lb given" aria-hidden="true">${esc(c)}</span>`).join("");
+  for (let k = 0; k < n; k++) h += `<input class="lb" data-gap="${id}" maxlength="1" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="${k + 1}/${n}">`;
+  return `<span class="gap" id="w${id}">${h}</span>`;
+}
+function gapBoxes(id) { return [...document.querySelectorAll(`input.lb[data-gap="${id}"]`)]; }
+function gapValue(id) { return gapBoxes(id).map(i => i.value).join(""); }
+function wireBoxes(pane, onEnter) {
+  pane.addEventListener("focusin", e => { if (e.target.classList.contains("lb") && e.target.select) e.target.select(); });
+  pane.addEventListener("input", e => {
+    const el = e.target; if (!el.classList.contains("lb")) return;
+    if (el.value.length > 1) el.value = el.value.slice(-1);
+    if (el.value) { const all = [...pane.querySelectorAll("input.lb:not(:disabled)")], i = all.indexOf(el); if (all[i + 1]) all[i + 1].focus(); }
+  });
+  pane.addEventListener("keydown", e => {
+    const el = e.target; if (!el.classList.contains("lb")) return;
+    const all = [...pane.querySelectorAll("input.lb:not(:disabled)")], i = all.indexOf(el);
+    if (e.key === "Backspace" && !el.value && i > 0) { e.preventDefault(); all[i - 1].value = ""; all[i - 1].focus(); }
+    else if (e.key === "ArrowLeft" && i > 0) { e.preventDefault(); all[i - 1].focus(); }
+    else if (e.key === "ArrowRight" && all[i + 1]) { e.preventDefault(); all[i + 1].focus(); }
+    else if (e.key === "Enter") { e.preventDefault(); onEnter(el, all); }
+  });
+}
+
+// C-test: prima frase intatta, poi metà finale di una parola su due. Nomi propri e parole con apostrofo restano interi.
+function buildCtest(text) {
+  const firstEnd = text.indexOf(". ") + 2;
+  const head = text.slice(0, firstEnd), rest = text.slice(firstEnd);
+  const parts = rest.split(/([A-Za-z]+(?:'[A-Za-z]+)?)/);
+  let wordCount = 0, gaps = [], html = esc(head), sentenceStart = true;
+  for (const p of parts) {
+    if (/^[A-Za-z]/.test(p)) {
+      wordCount++;
+      const proper = /^[A-Z]/.test(p) && !sentenceStart;
+      if (wordCount % 2 === 0 && gaps.length < MAX_GAPS && !p.includes("'") && p.length >= 2 && !proper) {
+        const keep = Math.max(1, Math.floor(p.length / 2)), missing = p.slice(keep);
+        const id = "g" + gaps.length;
+        gaps.push({ id, word: p, keep: p.slice(0, keep), missing });
+        html += boxesHTML(id, p.slice(0, keep), missing.length);
+      } else html += esc(p);
+      sentenceStart = false;
+    } else { html += esc(p); if (/[.!?]\s*$/.test(p)) sentenceStart = true; }
+  }
+  return { html, gaps };
+}
+
+function rcLoad() {
+  clearInterval(rcTick); rcTick = null; rcDone = false; rcStarted = false; rcLeft = RC_TIME;
+  const [title, text] = PASSAGES[rcOrder[rcPos]];
+  const { html, gaps } = buildCtest(text);
+  rcGaps = gaps;
+  $("rcTitle").textContent = title; $("rcText").innerHTML = html;
+  $("rcIdx").textContent = rcPos + 1; $("rcTot").textContent = PASSAGES.length;
+  $("rcTimer").textContent = fmt(RC_TIME); $("rcTimerBox").classList.remove("low");
+  $("rcResult").hidden = true; $("rcNext").hidden = true; $("rcSubmit").disabled = false;
+}
+$("paneRC").addEventListener("focusin", e => { if (e.target.classList.contains("lb")) rcStart(); });
+wireBoxes($("paneRC"), el => {
+  const gi = rcGaps.findIndex(g => g.id === el.dataset.gap), nxt = rcGaps[gi + 1];
+  if (nxt) gapBoxes(nxt.id)[0].focus();
+});
+function rcStart() {
+  if (rcStarted || rcDone) return; rcStarted = true;
+  rcTick = setInterval(() => {
+    rcLeft--; $("rcTimer").textContent = fmt(rcLeft); $("rcTimerBox").classList.toggle("low", rcLeft <= 20);
+    if (rcLeft <= 0) rcSubmit();
+  }, 1000);
+}
+function rcSubmit() {
+  if (rcDone) return; rcDone = true; clearInterval(rcTick); rcTick = null;
+  const c = { empty: 0, end: 0, spell: 0, wrong: 0 }; let right = 0; const errs = [];
+  for (const g of rcGaps) {
+    const typed = gapValue(g.id).trim().toLowerCase(), full = (g.keep + typed).toLowerCase(), target = g.word.toLowerCase(), wrap = $("w" + g.id);
+    gapBoxes(g.id).forEach(b => b.disabled = true);
+    if (full === target) { right++; wrap.classList.add("right"); continue; }
+    const k = kind(target, full, typed); c[k]++;
+    wrap.classList.add(k === "empty" ? "empty" : "wrong");
+    errs.push({ k, typed: typed ? g.keep + typed : "", word: g.word });
+    wrap.insertAdjacentHTML("afterend", `<span class="fix">${esc(g.word)}</span>`);
+  }
+  const p = PASSAGES[rcOrder[rcPos]];
+  rcLog.push({ title: p[0], right, total: rcGaps.length, c, errs, used: RC_TIME - rcLeft });
+  markSeen(p[0]);
+  rcShowResult(); renderSummary(); $("rcNext").focus();
+}
+function rcShowResult() {
+  const r = rcLog[rcLog.length - 1]; if (!r || !rcDone) return;
+  const tags = [];
+  if (r.c.empty) tags.push(`${t("tEmpty")}: ${r.c.empty}`); if (r.c.end) tags.push(`${t("tEnd")}: ${r.c.end}`);
+  if (r.c.spell) tags.push(`${t("tSpell")}: ${r.c.spell}`); if (r.c.wrong) tags.push(`${t("tWrong")}: ${r.c.wrong}`);
+  const box = $("rcResult");
+  box.className = "result " + (r.right === r.total ? "full" : "part");
+  box.innerHTML = `<h3>${t("rcScore")(r.right, r.total)}</h3><p>${t("timeUsed")(fmt(r.used))}</p>${tags.length ? `<div class="tags">${tags.map(x => `<span class="tag">${x}</span>`).join("")}</div>` : ""}`;
+  box.hidden = false; $("rcSubmit").disabled = true; $("rcNext").hidden = false;
+  $("rcNext").textContent = rcPos + 1 < PASSAGES.length ? t("rcNext") : t("rcAgain");
+}
+function rcAdvance() { if (rcPos + 1 < PASSAGES.length) rcPos++; else { rcOrder = freshOrder(); rcPos = 0; } rcLoad(); }
+$("rcSubmit").addEventListener("click", rcSubmit);
+$("rcSkip").addEventListener("click", rcAdvance);
+$("rcNext").addEventListener("click", rcAdvance);
+
+// ---------- FILL IN THE BLANKS ----------
+const FB_TIME = 20, FB_SET = 10;
+let fbSet = [], fbPos = 0, fbTick = null, fbLeft = FB_TIME, fbDone = false;
+function fbSeen() { try { return new Set(JSON.parse(localStorage.getItem("det-fb-seen") || "[]")); } catch (e) { return new Set(); } }
+function fbMarkSeen(s) { try { const x = fbSeen(); x.add(s); localStorage.setItem("det-fb-seen", JSON.stringify([...x])); } catch (e) {} }
+function fbKeep(item) { const w = item[0].match(/\{(.+?)\}/)[1]; return (item[4] && item[4].keep) || Math.max(1, Math.round(w.length * 0.4)); }
+function fbNewSet() {
+  const seen = fbSeen();
+  fbSet = [...shuffle(FIB.filter(f => !seen.has(f[0]))), ...shuffle(FIB.filter(f => seen.has(f[0])))].slice(0, FB_SET);
+  fbPos = 0; fbLoad();
+}
+function fbLoad() {
+  clearInterval(fbTick); fbDone = false; fbLeft = FB_TIME;
+  const item = fbSet[fbPos], s = item[0];
+  const word = s.match(/\{(.+?)\}/)[1], keep = fbKeep(item);
+  const html = esc(s.replace(/\{.+?\}/, "\u0000")).replace("\u0000", boxesHTML("fb", word.slice(0, keep), word.length - keep));
+  $("fbText").innerHTML = html;
+  $("fbIdx").textContent = fbPos + 1; $("fbTot").textContent = fbSet.length;
+  $("fbTimer").textContent = fmt(FB_TIME); $("fbTimerBox").classList.remove("low");
+  $("fbResult").hidden = true; $("fbNext").hidden = true; $("fbSubmit").disabled = false;
+  if (!$("paneFB").hidden) gapBoxes("fb")[0].focus();
+  fbTick = setInterval(() => {
+    if ($("paneFB").hidden) return;
+    fbLeft--; $("fbTimer").textContent = fmt(fbLeft); $("fbTimerBox").classList.toggle("low", fbLeft <= 5);
+    if (fbLeft <= 0) fbSubmit();
+  }, 1000);
+}
+function fbSubmit() {
+  if (fbDone) return; fbDone = true; clearInterval(fbTick);
+  const item = fbSet[fbPos], s = item[0];
+  const word = s.match(/\{(.+?)\}/)[1], keep = fbKeep(item);
+  const typed = gapValue("fb").trim(), full = word.slice(0, keep) + typed, ok = full.toLowerCase() === word.toLowerCase();
+  gapBoxes("fb").forEach(b => b.disabled = true); $("wfb").classList.add(ok ? "right" : (typed ? "wrong" : "empty"));
+  if (!ok) $("wfb").insertAdjacentHTML("afterend", `<span class="fix">${esc(word)}</span>`);
+  fbLog.push({ item, word, typed: typed ? full : "", ok, k: ok ? "" : kind(word.toLowerCase(), full.toLowerCase(), typed) });
+  fbMarkSeen(s);
+  fbShowResult(); renderSummary(); $("fbNext").focus();
+}
+function fbShowResult() {
+  const f = fbLog[fbLog.length - 1]; if (!f || !fbDone) return;
+  const [, pos, whyIt, whyEn] = f.item, why = lang === "it" ? whyIt : whyEn, pl = t("pos")[pos];
+  const box = $("fbResult");
+  box.className = "result " + (f.ok ? "full" : "part");
+  const expl = `<p>${t("posLbl")}: ${esc(pl)}. ${esc(why.charAt(0).toUpperCase() + why.slice(1))}.</p>`;
+  box.innerHTML = f.ok ? `<h3>${t("right")}</h3>${expl}`
+    : `<h3>${f.typed ? t("wrote")(esc(f.typed)) : t("leftEmpty")}. ${t("answer")}: “${esc(f.word)}”</h3>${expl}`;
+  box.hidden = false; $("fbSubmit").disabled = true; $("fbNext").hidden = false;
+  $("fbNext").textContent = fbPos + 1 < fbSet.length ? t("fbNext") : t("fbNewSet");
+}
+$("fbSubmit").addEventListener("click", fbSubmit);
+wireBoxes($("paneFB"), () => fbSubmit());
+$("fbNext").addEventListener("click", () => { if (fbPos + 1 < fbSet.length) { fbPos++; fbLoad(); } else fbNewSet(); });
+
+// ---------- schede ----------
+function showTab(which) {
+  const rc = which === "rc";
+  $("tabRC").setAttribute("aria-selected", rc); $("tabFB").setAttribute("aria-selected", !rc);
+  $("paneRC").hidden = !rc; $("paneFB").hidden = rc;
+  if (!rc && !fbDone && gapBoxes("fb").length) gapBoxes("fb")[0].focus();
+}
+$("tabRC").addEventListener("click", () => showTab("rc"));
+$("tabFB").addEventListener("click", () => showTab("fb"));
+
+// ---------- riepilogo ----------
+function tagOf(k) { return { empty: t("emptyTag"), end: t("endTag"), spell: t("spellTag"), wrong: "" }[k]; }
+function renderSummary() {
+  const rt = rcLog.reduce((a, r) => a + r.total, 0), rr = rcLog.reduce((a, r) => a + r.right, 0);
+  $("sRC").textContent = rt ? Math.round(100 * rr / rt) + "%" : "0%";
+  $("sFB").textContent = `${fbLog.filter(f => f.ok).length} / ${fbLog.length}`;
+  $("sEmpty").textContent = rcLog.reduce((a, r) => a + r.c.empty, 0) + fbLog.filter(f => f.k === "empty").length;
+  $("sSpell").textContent = rcLog.reduce((a, r) => a + r.c.spell, 0) + fbLog.filter(f => f.k === "spell").length;
+  $("fbScore").textContent = fbLog.filter(f => f.ok).length;
+  const items = [];
+  rcLog.forEach(r => r.errs.forEach(e => items.push(`<li><span class="mono">${esc(e.typed || "___")} → ${esc(e.word)}</span> <span class="hint">${tagOf(e.k) ? "(" + tagOf(e.k) + ") " : ""}${esc(r.title)}</span></li>`)));
+  fbLog.filter(f => !f.ok).forEach(f => items.push(`<li><span class="mono">${esc(f.typed || "___")} → ${esc(f.word)}</span> <span class="hint">${tagOf(f.k) ? "(" + tagOf(f.k) + ") " : ""}${t("needed")}: ${esc(t("pos")[f.item[1]])}</span></li>`));
+  $("log").innerHTML = items.join(""); $("logEmpty").hidden = items.length > 0;
+  renderPlan();
+}
+function summaryText() {
+  let s = `${t("sumTitle")}, ${new Date().toLocaleDateString(lang === "it" ? "it-IT" : "en-US")}\n`;
+  if (plan) s += `${t("planLine")}: rc=${plan.rc}&fb=${plan.fb}, ${rcLog.length >= plan.rc && fbLog.length >= plan.fb ? "OK" : `${rcLog.length}/${plan.rc}, ${fbLog.length}/${plan.fb}`}\n`;
+  if (rcLog.length) {
+    const rt = rcLog.reduce((a, r) => a + r.total, 0), rr = rcLog.reduce((a, r) => a + r.right, 0), sum = k => rcLog.reduce((a, r) => a + r.c[k], 0);
+    s += `\nREAD AND COMPLETE: ${rr}/${rt} ${t("words")} (${Math.round(100 * rr / rt)}%), ${t("tEmpty").toLowerCase()} ${sum("empty")}, ${t("tEnd").toLowerCase()} ${sum("end")}, ${t("tSpell").toLowerCase()} ${sum("spell")}\n`;
+    rcLog.forEach(r => { s += `- ${r.title}: ${r.right}/${r.total}, ${fmt(r.used)}${r.errs.length ? ". " + t("errs") + ": " + r.errs.map(e => `${e.typed || "___"} → ${e.word}${tagOf(e.k) ? " (" + tagOf(e.k) + ")" : ""}`).join("; ") : ""}\n`; });
+  }
+  if (fbLog.length) {
+    s += `\nFILL IN THE BLANKS: ${fbLog.filter(f => f.ok).length}/${fbLog.length}\n`;
+    fbLog.filter(f => !f.ok).forEach(f => { s += `- ${f.item[0].replace(/[{}]/g, "")} | ${t("sumWrote")}: ${f.typed || "___"} | ${t("sumNeeded")}: ${t("pos")[f.item[1]]}\n`; });
+  }
+  return s;
+}
+$("copy").addEventListener("click", () => {
+  const text = summaryText();
+  const fallback = () => { $("copyFallback").textContent = text; $("copyFallback").hidden = false; };
+  const show = () => { $("copied").hidden = false; setTimeout(() => $("copied").hidden = true, 2000); };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(show).catch(fallback); else fallback();
+});
+$("restart").addEventListener("click", () => { rcLog = []; fbLog = []; renderSummary(); rcOrder = freshOrder(); rcPos = 0; rcLoad(); fbNewSet(); });
+
+// ---------- piano dalla AI (#rc=2&fb=10 nell'indirizzo, oppure codice incollato) ----------
+let plan = null;
+function parsePlan(str) {
+  const m = {};
+  String(str || "").replace(/^#/, "").split(/[&,;\s]+/).forEach(kv => { const [k, v] = kv.split("="); if (k && v) m[k.trim().toLowerCase()] = v.trim(); });
+  const rc = parseInt(m.rc, 10), fb = parseInt(m.fb, 10);
+  if (!(rc >= 0) && !(fb >= 0)) return null;
+  const p = { rc: rc > 0 ? Math.min(rc, PASSAGES.length) : 0, fb: fb > 0 ? Math.min(fb, FIB.length) : 0 };
+  return p.rc + p.fb ? p : null;
+}
+function applyPlan(p) {
+  plan = p; rcLog = []; fbLog = []; rcOrder = freshOrder(); rcPos = 0; rcLoad(); fbNewSet();
+  showTab(plan.rc ? "rc" : "fb"); renderSummary();
+}
+function renderPlan() {
+  if (!plan) { $("plan").hidden = true; return; }
+  const a = rcLog.length, b = fbLog.length, done = a >= plan.rc && b >= plan.fb;
+  $("plan").hidden = false;
+  $("planText").textContent = done ? t("planDone") : t("planText")(plan, a, b);
+  $("planBar").style.width = Math.round(100 * (Math.min(a, plan.rc) + Math.min(b, plan.fb)) / (plan.rc + plan.fb)) + "%";
+  $("planDoneRow").hidden = !done;
+}
+$("planApply").addEventListener("click", () => {
+  const p = parsePlan($("planCode").value);
+  if (!p) { $("planCode").value = ""; $("planCode").placeholder = t("planBad"); return; }
+  $("planCode").closest("details").open = false; applyPlan(p);
+});
+$("planCode").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); $("planApply").click(); } });
+$("planCopy").addEventListener("click", () => {
+  const text = summaryText();
+  const fallback = () => { $("copyFallback").textContent = text; $("copyFallback").hidden = false; $("copyFallback").scrollIntoView(); };
+  const show = () => { $("planCopied").hidden = false; setTimeout(() => $("planCopied").hidden = true, 2000); };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(show).catch(fallback); else fallback();
+});
+window.addEventListener("hashchange", () => { const p = parsePlan(location.hash); if (p) applyPlan(p); });
+
+// ---------- lingua ----------
+function applyLang() {
+  document.documentElement.lang = lang;
+  document.querySelectorAll("[data-i]").forEach(el => { const v = T[lang][el.dataset.i]; if (typeof v === "string") el.textContent = v; });
+  $("langIt").setAttribute("aria-pressed", lang === "it"); $("langEn").setAttribute("aria-pressed", lang === "en");
+  rcShowResult(); fbShowResult(); renderSummary();
+}
+function setLang(l) { lang = l; try { localStorage.setItem("det-lang", l); } catch (e) {} applyLang(); }
+$("langIt").addEventListener("click", () => setLang("it"));
+$("langEn").addEventListener("click", () => setLang("en"));
+
+rcLoad(); fbNewSet(); applyLang();
+{ const p = parsePlan(location.hash); if (p) applyPlan(p); }
+}
+</script>
+
+</body>
+</html>

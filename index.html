@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DET Coach</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<style>
+:root { --bg: #f3f5f9; --surface: #ffffff; --fg: #18202e; --muted: #5b6577; --line: #d9dee8; --accent: #2f55c4; --accent-ink: #ffffff; color-scheme: light; }
+@media (prefers-color-scheme: dark) { :root { --bg: #11151d; --surface: #1a202b; --fg: #e6eaf2; --muted: #9aa4b6; --line: #2c3442; --accent: #7d9cff; --accent-ink: #0d1220; color-scheme: dark; } }
+* { box-sizing: border-box; min-width: 0; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.55 "Atkinson Hyperlegible", "Helvetica Neue", Arial, sans-serif; }
+.wrap { max-width: 800px; margin: 0 auto; padding: 40px max(16px, 5vw) 32px; display: flex; flex-direction: column; gap: 24px; }
+h1 { font-size: clamp(2rem, 6vw, 2.8rem); line-height: 1.05; margin: 0; }
+.sub { color: var(--muted); margin: 8px 0 0; max-width: 60ch; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+a.card { display: flex; flex-direction: column; gap: 8px; padding: 22px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; color: inherit; text-decoration: none; }
+a.card:hover, a.card:focus-visible { border-color: var(--accent); }
+a.card h2 { margin: 0; font-size: 1.3rem; color: var(--accent); }
+a.card p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+a.card .en { font-size: 0.88rem; }
+footer { border-top: 1px solid var(--line); padding-top: 14px; color: var(--muted); font-size: 0.85rem; display: flex; flex-direction: column; gap: 4px; }
+footer b { color: var(--fg); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>DET Coach</h1>
+    <p class="sub">Esercizi per prepararsi al Duolingo English Test, con correzione immediata. Practice for the Duolingo English Test, with instant correction.</p>
+  </header>
+  <div class="grid">
+    <a class="card" href="lettura.html">
+      <h2>Lettura · Reading</h2>
+      <p>Read and Complete (50 testi, 3 minuti) e Fill in the Blanks (158 frasi, 20 secondi), con spiegazione di ogni risposta.</p>
+      <p class="en">50 texts and 158 sentences, with an explanation for every answer.</p>
+    </a>
+    <a class="card" href="dettato.html">
+      <h2>Dettato · Dictation</h2>
+      <p>Listen and Type: 175 frasi lette dalla voce del dispositivo, 3 ascolti, 1 minuto, correzione parola per parola.</p>
+      <p class="en">175 sentences read by your device's voice, 3 plays, 1 minute, word-by-word correction.</p>
+    </a>
+    <a class="card" href="istruzioni-ai.html">
+      <h2>Con la tua AI · With your AI</h2>
+      <p>Come allenarti con la tua AI: l'AI ti assegna gli esercizi con un link, tu li fai e lei analizza i risultati.</p>
+      <p class="en">Practice with an AI coach: it assigns exercises with a link, you do them, it analyzes your results.</p>
+    </a>
+  </div>
+  <footer>
+    <span><b>© 2026 Lorenzo Pazienza</b>. Tutti i diritti riservati. All rights reserved.</span>
+    <span>Pagina non ufficiale, non affiliata a Duolingo. Unofficial, not affiliated with Duolingo.</span>
+  </footer>
+</div>
+</body>
+</html>
