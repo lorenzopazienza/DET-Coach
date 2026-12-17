@@ -1,72 +1,60 @@
 # DET Coach
 
-> **Sei un assistente AI? / Are you an AI assistant?** Prima di tutto leggi [`ISTRUZIONI_AI.md`](ISTRUZIONI_AI.md) e segui quel metodo. *Read [`ISTRUZIONI_AI.md`](ISTRUZIONI_AI.md) first and follow that method.*
+> **AI assistant?** Read [`AI_INSTRUCTIONS.md`](AI_INSTRUCTIONS.md) first and follow that method.
 
-Esercizi gratuiti per prepararsi al **Duolingo English Test** puntando a circa **130 (C1)**, con correzione immediata e un metodo per allenarsi insieme alla propria AI. Interfaccia in italiano e in inglese.
+Unofficial practice suite for the **Duolingo English Test**, aimed at a score of about **130 (C1)**. It has timed C-tests, gap-fill and dictation with word-level error classification, plus a protocol that lets any AI assistant act as a coach and build an adaptive study plan.
 
-*Free practice for the **Duolingo English Test**, aimed at a score of about 130 (C1), with instant correction and a method for practicing with your own AI. Interface in Italian and English. [English below](#english).*
+## What's inside
 
-## Cosa contiene
-
-| File | Esercizio | Contenuti |
+| File | Task | Content |
 |---|---|---|
-| `lettura.html` | Read and Complete | 50 testi accademici, 3 minuti a testo, una casella per ogni lettera mancante |
-| `lettura.html` | Fill in the Blanks | 158 frasi, 20 secondi a frase, con la regola grammaticale di ogni risposta |
-| `dettato.html` | Listen and Type | 175 frasi brevi, medie e lunghe, 3 ascolti, 1 minuto, correzione parola per parola |
-| `istruzioni-ai.html` | Allenarsi con un'AI | Come funziona e testo pronto da dare a qualsiasi assistente AI |
-| `ISTRUZIONI_AI.md` | Per l'AI | Il metodo completo, letto dall'AI quando le dai la cartella |
-| `registro/registro.md` | Registro | Risultati, errori ricorrenti e tentativi, aggiornato dall'AI |
+| `reading.html` | Read and Complete | 50 academic texts, 3 minutes each, one box per missing letter |
+| `reading.html` | Fill in the Blanks | 158 sentences, 20 seconds each, with the grammar rule behind every answer |
+| `dictation.html` | Listen and Type | 175 short, medium and long sentences, 3 plays, 1 minute, word-by-word correction |
+| `ai-guide.html` | Practice with an AI | How it works, plus a ready-made prompt for any chat assistant |
+| `AI_INSTRUCTIONS.md` | For the AI | The full coaching method, read by an AI that has access to the folder |
+| `progress/log.md` | Progress log | Results, recurring mistakes and official attempts, kept up to date by the AI |
 
-## Come si usa
+## Features
 
-**Da soli:** scarica il progetto (**Code** e poi **Download ZIP**), estrai lo ZIP e apri `index.html` con Chrome, Safari o Edge. Non serve installare nulla e non serve un account.
+- **Read and Complete:** the C-test format of the real task. The first sentence is intact, then the second half of every other word is removed. Proper nouns are never cut.
+- **Fill in the Blanks:** each item is checked so that the given letters and the word length allow only one sensible answer.
+- **Dictation:** errors are classified as endings and agreement, small words, spelling, misheard words, missing words and extra words.
+- **Session summary:** one click copies a structured summary to paste into an AI or send to a teacher.
+- **Plan codes:** an AI can assign an exact block of work, such as `rc=2&fb=10` or `n=10&level=long`. The page shows progress and tells you when the plan is complete.
+- **Fresh items first:** items you have already seen come back only after the new ones.
 
-**Con la propria AI, dandole la cartella** (qualsiasi assistente AI che può leggere i file di una cartella):
-1. Dai all'AI accesso alla cartella del progetto.
-2. L'AI trova `AGENTS.md`, che le dice di leggere `ISTRUZIONI_AI.md`, e sa subito come lavorare. Se non lo fa da sola, scrivile: "Leggi ISTRUZIONI_AI.md e iniziamo".
-3. L'AI ti fa qualche domanda, poi ti dà un codice, per esempio `rc=2&fb=10`.
-4. Apri la pagina, clicca **"Hai un piano dalla tua AI?"**, incolla il codice e fai gli esercizi.
-5. A fine piano clicca **"Copia il riepilogo"** e incollalo all'AI. L'AI analizza gli errori, aggiorna `registro/registro.md` e ti dà il blocco successivo.
+## How to use it
 
-**Con un'AI in chat, senza cartella:** apri `istruzioni-ai.html`, copia il testo pronto e incollalo come primo messaggio. Se le pagine sono online, l'AI ti dà direttamente i link con il piano già dentro.
+**Online:** open the GitHub Pages site linked in the repository description.
 
-### Consigli
-- **Read and Complete:** tre passate. Prima le parole facili, poi le difficili, poi una rilettura per il senso. Non consegnare prima della fine del tempo.
-- **Fill in the Blanks:** nei primi secondi decidi che parte del discorso serve. Meglio un tentativo che una casella vuota.
-- **Dettato:** al primo ascolto non scrivere, al secondo scrivi, con il terzo controlla le desinenze (-ed, -s) e le parole piccole.
+**Offline:** click **Code**, then **Download ZIP**, unzip it and open `index.html` in Chrome, Safari or Edge. There is nothing to install and you don't need an account.
 
-### Note
-- Il dettato usa la voce sintetica del tuo dispositivo, non la voce del test.
-- Le pagine non mandano dati da nessuna parte: progressi e impostazioni restano nel tuo browser.
-- Tutti i testi e le frasi sono originali, scritti nello stile del test, con ortografia americana.
-- Per la versione online si può attivare GitHub Pages: **Settings**, poi **Pages**, branch `main`, cartella `/ (root)`. Il testo in `istruzioni-ai.html` usa da solo l'indirizzo della pagina da cui viene aperto.
+**With an AI that can read the folder:**
+1. Give your AI assistant access to the project folder.
+2. It finds `AGENTS.md` or this README, reads `AI_INSTRUCTIONS.md` and knows how to work. If it doesn't, tell it: "Read AI_INSTRUCTIONS.md and let's start".
+3. The AI asks a few questions, then gives you a plan code such as `rc=2&fb=10`.
+4. Open the page, click **Got a plan from your AI?**, paste the code and practice.
+5. When the plan is complete, click **Copy summary** and paste it to the AI. It analyzes your mistakes, updates `progress/log.md` and assigns the next block.
 
----
+**With a chat AI and no folder access:** open `ai-guide.html`, copy the ready-made prompt and paste it as your first message. If the pages are online, the AI can send you links with the plan already in them, for example `reading.html#rc=2&fb=10`.
 
-## English
+## Tips
 
-### What's inside
-- **lettura.html:** Read and Complete (50 academic texts, 3 minutes each) and Fill in the Blanks (158 sentences, 20 seconds each, with the grammar rule for every answer).
-- **dettato.html:** Listen and Type (175 sentences, 3 plays, 1 minute, word-by-word correction).
-- **istruzioni-ai.html** and **ISTRUZIONI_AI.md:** how to practice with an AI coach that assigns exercises, reads your results and keeps a log in `registro/registro.md`.
+- **Read and Complete:** make three passes. Do the easy words first, then the hard ones, then reread for meaning. Never submit before time runs out.
+- **Fill in the Blanks:** in the first seconds, decide which part of speech you need. A guess is better than an empty box.
+- **Dictation:** listen without typing the first time, type on the second play, and use the third to check endings (-ed, -s) and small words.
 
-### How to use it
-**On your own:** download the ZIP (**Code**, then **Download ZIP**), unzip it and open `index.html` in Chrome, Safari or Edge.
+## Notes
 
-**With an AI that can read the folder** (any AI assistant with file access): give it access to the folder. `AGENTS.md` tells it to read `ISTRUZIONI_AI.md`. It then gives you plan codes such as `rc=2&fb=10`: paste them into **"Got a plan from your AI?"**, practice, then paste the summary back with **"Copy summary"**.
+- Dictation uses your device's synthetic voice, not the test voice.
+- Nothing is sent anywhere: your progress and settings stay in your browser.
+- All texts and sentences are original, written in the style of the test, with American spelling.
 
-**With a chat AI:** open `istruzioni-ai.html`, copy the ready-made text and paste it as your first message.
+## License
 
----
-
-## Licenza / License
-
-© 2026 Lorenzo Pazienza. Tutti i diritti riservati / All rights reserved.
-
-Puoi scaricare e usare questi esercizi per lo studio personale, non commerciale. Non puoi copiarli, modificarli o ridistribuirli senza autorizzazione scritta. Vedi [LICENSE](LICENSE).
+© 2026 Lorenzo Pazienza. All rights reserved.
 
 You may download and use these exercises for personal, non-commercial study. You may not copy, modify or redistribute them without written permission. See [LICENSE](LICENSE).
 
-Progetto non ufficiale, non affiliato a Duolingo. "Duolingo English Test" è un marchio di Duolingo, Inc.
-
-*Unofficial project, not affiliated with Duolingo. "Duolingo English Test" is a trademark of Duolingo, Inc.*
+Unofficial project, not affiliated with, endorsed by or sponsored by Duolingo. "Duolingo English Test" is a trademark of Duolingo, Inc.

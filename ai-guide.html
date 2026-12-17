@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="it">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>DET Coach con la tua AI</title>
+<title>DET Coach with your AI</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@400&display=swap">
@@ -18,9 +18,6 @@ h1 { font-size: clamp(1.8rem, 5vw, 2.4rem); line-height: 1.1; margin: 0; flex: 1
 h2 { font-size: 1.15rem; margin: 0 0 8px; }
 p { margin: 0; }
 .sub { color: var(--muted); margin-top: 8px; }
-.lang { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; padding: 3px; background: var(--surface); }
-.lang button { font: inherit; font-weight: 700; font-size: 0.9rem; min-width: 48px; min-height: 40px; border: none; border-radius: 999px; background: transparent; color: var(--muted); cursor: pointer; }
-.lang button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
 ol.steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; counter-reset: s; }
 ol.steps li { counter-increment: s; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px 14px 56px; position: relative; }
 ol.steps li::before { content: counter(s); position: absolute; left: 16px; top: 13px; width: 28px; height: 28px; border-radius: 50%; background: var(--accent); color: var(--accent-ink); display: grid; place-items: center; font-weight: 700; font-size: 0.9rem; }
@@ -39,13 +36,9 @@ footer b { color: var(--fg); }
 <body>
 <div class="wrap">
   <header>
-    <div style="flex:1 1 300px">
+    <div>
       <h1 data-i="title"></h1>
       <p class="sub" data-i="sub"></p>
-    </div>
-    <div class="lang" role="group" aria-label="Lingua / Language">
-      <button id="langIt" aria-pressed="true">IT</button>
-      <button id="langEn" aria-pressed="false">EN</button>
     </div>
   </header>
 
@@ -64,8 +57,8 @@ footer b { color: var(--fg); }
   <section class="card">
     <h2 data-i="codesTitle"></h2>
     <p data-i="codesText"></p>
-    <p><code>lettura.html#rc=2&amp;fb=10</code> <span data-i="codeRc"></span></p>
-    <p><code>dettato.html#n=10&amp;level=long</code> <span data-i="codeN"></span></p>
+    <p><code>reading.html#rc=2&amp;fb=10</code> <span data-i="codeRc"></span></p>
+    <p><code>dictation.html#n=10&amp;level=long</code> <span data-i="codeN"></span></p>
     <p class="note" data-i="codesOffline"></p>
   </section>
 
@@ -86,53 +79,6 @@ const DEFAULT_BASE = "https://lorenzopazienza.github.io/DET-Coach/";
 const BASE = /^https?:$/.test(location.protocol) ? location.href.replace(/[^/]*([?#].*)?$/, "") : DEFAULT_BASE;
 
 const T = {
-  it: {
-    title: "Allenarsi con la tua AI",
-    sub: "Usa DET Coach insieme al tuo assistente AI. L'AI ti dice cosa fare, tu ti eserciti, poi le incolli il riepilogo e lei analizza gli errori e prepara il blocco successivo.",
-    howTitle: "Come funziona",
-    steps: [
-      "Copia il testo qui sotto e incollalo come primo messaggio in una nuova chat con la tua AI. Se la tua AI permette istruzioni fisse (per esempio in un progetto), mettilo lì, così vale per tutte le chat.",
-      "L'AI ti fa qualche domanda (punteggio obiettivo, data del test, tempo a disposizione) e ti dà il primo blocco con un link già pronto, per esempio un link che apre 2 testi e 10 frasi.",
-      "Apri il link e fai gli esercizi. In alto vedi il piano e quanto ti manca.",
-      "Quando il piano è completato compare il pulsante \"Copia il riepilogo\": cliccalo e incolla il testo nella chat con l'AI.",
-      "L'AI legge i risultati, raggruppa gli errori per tipo, ti spiega le regole che ti servono, tiene una tabella dei tuoi errori ricorrenti e ti assegna il blocco successivo sui punti deboli."
-    ],
-    promptTitle: "Il testo da dare alla tua AI",
-    promptNote: "Contiene già i link alle pagine e il metodo di lavoro. Puoi cambiare l'ultima riga con i tuoi dati.",
-    copy: "Copia il testo", copied: "Copiato",
-    codesTitle: "I codici del piano",
-    codesText: "L'AI costruisce i link aggiungendo un codice alla fine dell'indirizzo:",
-    codeRc: "apre 2 testi di Read and Complete e 10 frasi di Fill in the Blanks.",
-    codeN: "apre 10 frasi di dettato lunghe (level può essere mix, short, mid o long).",
-    codesOffline: "Se usi le pagine scaricate sul tuo computer, il link non serve: apri la pagina, clicca \"Hai un piano dalla tua AI?\" e incolla solo il codice, per esempio rc=2&fb=10.",
-    limitsTitle: "Cosa non fa",
-    limits: "Le pagine non mandano i risultati all'AI da sole: per sicurezza e privacy nessun dato esce dal tuo browser, quindi il passaggio è un clic su \"Copia il riepilogo\" e un incolla. Le pagine coprono lettura e ascolto; per writing e speaking il testo chiede all'AI di darti le tracce nel formato del test e di correggere quello che scrivi o la trascrizione di quello che dici.",
-    rights: "Tutti i diritti riservati.",
-    disclaimer: "Pagina non ufficiale, non affiliata a Duolingo.",
-    prompt: b => `Sei il mio coach per il Duolingo English Test (DET). Rispondimi in italiano.
-
-Mi alleno con le pagine gratuite di DET Coach:
-- Lettura (Read and Complete + Fill in the Blanks): ${b}lettura.html
-- Dettato (Listen and Type): ${b}dettato.html
-
-Come lavoriamo:
-1. All'inizio chiedimi in un solo messaggio: punteggio obiettivo, data del test, quanto tempo ho al giorno, e se ci sono momenti in cui non posso ascoltare audio o parlare.
-2. Ogni blocco dura 20-30 minuti. Dimmi esattamente cosa fare e dammi il link con il piano già pronto, in questo formato:
-   ${b}lettura.html#rc=2&fb=10 (2 testi Read and Complete, 10 frasi Fill in the Blanks)
-   ${b}dettato.html#n=10&level=long (10 frasi; level = mix, short, mid o long)
-   Se ti dico che uso le pagine offline, dammi solo il codice (per esempio rc=2&fb=10) da incollare in "Hai un piano dalla tua AI?".
-3. A fine blocco ti incollo il riepilogo (inizia con "Lettura DET" o "Dettato DET"). Allora:
-   - dammi il risultato e confrontalo con i blocchi precedenti;
-   - raggruppa gli errori per tipo (caselle vuote, desinenze, ortografia, parola sbagliata o senso, parte del discorso, parole piccole) e dammi 1-3 regole con esempi presi dai MIEI errori;
-   - tieni una tabella "Errori ricorrenti" (tipo, esempi, quante volte) e mostramela aggiornata ogni 3 blocchi;
-   - assegnami il blocco successivo puntando sul tipo di errore più frequente.
-4. Regola di stop: se un blocco va chiaramente peggio della mia media (per esempio Fill in the Blanks sotto 7/10, Read and Complete sotto il 75%, molti errori di ortografia), dimmi di fermarmi e riposare. Le simulazioni complete solo quando sono riposato.
-5. Le pagine coprono solo lettura e ascolto. Per writing e speaking dammi tracce nel formato del DET (Write About the Photo 1 minuto, Interactive Writing 5+3 minuti, Writing Sample 5 minuti, speaking da 90 secondi e 3 minuti) e correggi i miei testi allo stesso modo. Per lo speaking ti incollo la trascrizione e la durata.
-6. Informazioni sul test (tempi, punteggi, regole) solo da fonti ufficiali Duolingo; se non sei sicuro, dillo.
-7. Sii diretto: dimmi quando sbaglio e correggiti quando sbagli tu.
-
-I miei dati: [punteggio obiettivo, data del test, tempo al giorno]`
-  },
   en: {
     title: "Practice with your AI",
     sub: "Use DET Coach together with your AI assistant. The AI tells you what to do, you practice, then you paste the summary and it analyzes your mistakes and prepares the next block.",
@@ -156,17 +102,17 @@ I miei dati: [punteggio obiettivo, data del test, tempo al giorno]`
     limits: "The pages don't send results to the AI by themselves: for security and privacy no data leaves your browser, so the handoff is one click on \"Copy summary\" and a paste. The pages cover reading and listening; for writing and speaking the text asks the AI to give you prompts in the test format and to correct what you write or the transcript of what you say.",
     rights: "All rights reserved.",
     disclaimer: "Unofficial page, not affiliated with Duolingo.",
-    prompt: b => `You are my coach for the Duolingo English Test (DET). Reply in English.
+    prompt: b => `You are my coach for the Duolingo English Test (DET). Reply in the language I write in.
 
 I practice with the free DET Coach pages:
-- Reading (Read and Complete + Fill in the Blanks): ${b}lettura.html
-- Dictation (Listen and Type): ${b}dettato.html
+- Reading (Read and Complete + Fill in the Blanks): ${b}reading.html
+- Dictation (Listen and Type): ${b}dictation.html
 
 How we work:
 1. First ask me, in a single message: target score, test date, how much time I have per day, and whether there are times when I can't listen to audio or speak.
 2. Each block lasts 20-30 minutes. Tell me exactly what to do and give me the link with the plan built in, in this format:
-   ${b}lettura.html#rc=2&fb=10 (2 Read and Complete texts, 10 Fill in the Blanks sentences)
-   ${b}dettato.html#n=10&level=long (10 sentences; level = mix, short, mid or long)
+   ${b}reading.html#rc=2&fb=10 (2 Read and Complete texts, 10 Fill in the Blanks sentences)
+   ${b}dictation.html#n=10&level=long (10 sentences; level = mix, short, mid or long)
    If I tell you I use the pages offline, give me only the code (for example rc=2&fb=10) to paste into "Got a plan from your AI?".
 3. At the end of a block I paste the summary (it starts with "DET Reading" or "DET Dictation"). Then:
    - give me the result and compare it with previous blocks;
@@ -181,20 +127,14 @@ How we work:
 My details: [target score, test date, time per day]`
   }
 };
-let lang = null;
-try { lang = localStorage.getItem("det-lang"); } catch (e) {}
-if (lang !== "it" && lang !== "en") lang = (navigator.language || "").toLowerCase().startsWith("it") ? "it" : "en";
+const lang = "en";
 const $ = id => document.getElementById(id);
 function apply() {
   const L = T[lang]; document.documentElement.lang = lang;
   document.querySelectorAll("[data-i]").forEach(el => { const v = L[el.dataset.i]; if (typeof v === "string") el.textContent = v; });
   $("steps").innerHTML = ""; L.steps.forEach(s => { const li = document.createElement("li"); li.textContent = s; $("steps").appendChild(li); });
   $("prompt").textContent = L.prompt(BASE);
-  $("langIt").setAttribute("aria-pressed", lang === "it"); $("langEn").setAttribute("aria-pressed", lang === "en");
 }
-function setLang(l) { lang = l; try { localStorage.setItem("det-lang", l); } catch (e) {} apply(); }
-$("langIt").addEventListener("click", () => setLang("it"));
-$("langEn").addEventListener("click", () => setLang("en"));
 $("copy").addEventListener("click", () => {
   const text = $("prompt").textContent;
   const show = () => { $("copied").hidden = false; setTimeout(() => $("copied").hidden = true, 2000); };

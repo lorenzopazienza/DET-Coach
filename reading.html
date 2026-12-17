@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="it">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Lettura DET</title>
+<title>DET Reading</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@400;600&display=swap">
@@ -36,9 +36,6 @@ header { display: flex; flex-wrap: wrap; align-items: flex-start; justify-conten
 .head { display: flex; flex-direction: column; gap: 4px; flex: 1 1 320px; }
 h1 { font-size: 1.6rem; margin: 0; letter-spacing: -0.01em; }
 .sub { color: var(--muted); margin: 0; font-size: 0.95rem; max-width: 64ch; }
-.lang { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; padding: 3px; background: var(--surface); flex: none; }
-.lang button { font: inherit; font-weight: 700; font-size: 0.9rem; min-width: 48px; min-height: 40px; border: none; border-radius: 999px; background: transparent; color: var(--muted); cursor: pointer; }
-.lang button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
 .tabs { display: flex; gap: 6px; flex-wrap: wrap; border-bottom: 1px solid var(--line); }
 .tab { font: inherit; font-weight: 700; background: none; border: none; border-bottom: 3px solid transparent; padding: 10px 12px; min-height: 44px; color: var(--muted); cursor: pointer; }
 .tab[aria-selected="true"] { color: var(--accent); border-bottom-color: var(--accent); }
@@ -101,12 +98,8 @@ footer b { color: var(--fg); }
 <div class="wrap">
   <header>
     <div class="head">
-      <h1 data-i="title">Lettura DET</h1>
+      <h1 data-i="title">DET Reading</h1>
       <p class="sub" data-i="sub"></p>
-    </div>
-    <div class="lang" role="group" aria-label="Lingua / Language">
-      <button id="langIt" aria-pressed="true">IT</button>
-      <button id="langEn" aria-pressed="false">EN</button>
     </div>
   </header>
 
@@ -390,13 +383,11 @@ const FIB = [
 [
 "The new library is {easily} accessible by public transport.",
 "adv",
-"tra be e un aggettivo serve un avverbio in -ly",
 "between be and an adjective you need an -ly adverb"
 ],
 [
 "The students {quickly} finished the exam and left the room.",
 "adv",
-"tra soggetto e verbo serve un avverbio",
 "between subject and verb you need an adverb",
 {
 "keep": 4
@@ -405,151 +396,126 @@ const FIB = [
 [
 "The results of the survey were {surprisingly} positive.",
 "adv",
-"tra be e un aggettivo serve un avverbio in -ly",
 "between be and an adjective you need an -ly adverb"
 ],
 [
 "She {carefully} checked every figure in the report.",
 "adv",
-"tra soggetto e verbo serve un avverbio",
 "between subject and verb you need an adverb"
 ],
 [
 "Prices have risen {steadily} since January.",
 "adv",
-"dopo il verbo, per dire come: avverbio. steady diventa steadily",
 "after the verb, to say how: adverb. steady becomes steadily"
 ],
 [
 "The museum is {currently} closed for renovation.",
 "adv",
-"tra be e un aggettivo serve un avverbio",
 "between be and an adjective you need an adverb"
 ],
 [
 "The new policy was {widely} criticized by experts.",
 "adv",
-"tra be e un participio serve un avverbio",
 "between be and a past participle you need an adverb"
 ],
 [
 "He {rarely} goes to the cinema these days.",
 "adv",
-"avverbio di frequenza tra soggetto e verbo",
 "frequency adverb between subject and verb"
 ],
 [
 "The water in the lake was {extremely} cold.",
 "adv",
-"prima di un aggettivo, per rinforzarlo: avverbio",
 "before an adjective, to make it stronger: adverb"
 ],
 [
 "The committee will announce its {decision} next week.",
 "noun",
-"dopo its serve un nome",
 "after its you need a noun"
 ],
 [
 "There has been a sharp {increase} in housing prices.",
 "noun",
-"dopo a + aggettivo serve un nome",
 "after a + adjective you need a noun"
 ],
 [
 "Good {communication} is essential in any team.",
 "noun",
-"soggetto della frase: nome",
 "subject of the sentence: noun"
 ],
 [
 "The {majority} of students passed the test.",
 "noun",
-"tra the e of serve un nome",
 "between the and of you need a noun"
 ],
 [
 "Her {knowledge} of history is impressive.",
 "noun",
-"dopo her serve un nome, non numerabile",
 "after her you need a noun (uncountable)"
 ],
 [
 "The company's {employees} work from home on Fridays.",
 "noun_pl",
-"dopo il genitivo il nome; plurale perché il verbo è work",
 "after the possessive you need a noun; plural because the verb is work"
 ],
 [
 "Several {species} of birds live in this forest.",
 "noun_pl",
-"species è uguale al singolare e al plurale",
 "species has the same form in singular and plural"
 ],
 [
 "The museum offers free {entry} on Sundays.",
 "noun",
-"dopo un aggettivo serve un nome",
 "after an adjective you need a noun"
 ],
 [
 "It was a {difficult} decision for the whole family.",
 "adj",
-"tra a e un nome serve un aggettivo",
 "between a and a noun you need an adjective"
 ],
 [
 "The city is famous for its {historic} buildings.",
 "adj",
-"tra its e un nome serve un aggettivo",
 "between its and a noun you need an adjective"
 ],
 [
 "Living near the sea can be very {relaxing}.",
 "adj",
-"dopo very serve un aggettivo",
 "after very you need an adjective"
 ],
 [
 "The instructions were {clear} and easy to follow.",
 "adj",
-"dopo were, coordinato con easy: aggettivo",
 "after were, paired with easy: adjective"
 ],
 [
 "This is the {largest} lake in the country.",
 "sup",
-"the ... in the country: superlativo",
 "the ... in the country: superlative"
 ],
 [
 "Trains are usually {faster} than buses in this region.",
 "comp",
-"prima di than serve un comparativo",
 "before than you need a comparative"
 ],
 [
 "She is {responsible} for the marketing team.",
 "adj",
-"be + aggettivo + for",
 "be + adjective + for"
 ],
 [
 "After {finishing} her degree, she moved to London.",
 "ing",
-"dopo una preposizione il verbo va in -ing",
 "after a preposition the verb takes -ing"
 ],
 [
 "He is interested in {studying} medicine.",
 "ing",
-"dopo in il verbo va in -ing",
 "after in the verb takes -ing"
 ],
 [
 "The bridge was {built} in the nineteenth century.",
 "pp",
-"passivo: was + participio",
 "passive: was + past participle",
 {
 "keep": 3
@@ -558,79 +524,66 @@ const FIB = [
 [
 "Yesterday we {visited} an old castle near the coast.",
 "past",
-"yesterday: past simple",
 "yesterday: past simple"
 ],
 [
 "The company has {grown} rapidly over the past year.",
 "pp",
-"has + participio (grow, grew, grown)",
 "has + past participle (grow, grew, grown)"
 ],
 [
 "She {decided} to change her career last spring.",
 "past",
-"last spring: past simple",
 "last spring: past simple"
 ],
 [
 "Scientists {believe} that the climate is changing faster than expected.",
 "pres",
-"soggetto plurale al presente: senza -s",
 "plural subject in the present: no -s"
 ],
 [
 "The concert was {postponed} because of the rain.",
 "pp",
-"passivo: was + participio",
 "passive: was + past participle"
 ],
 [
 "Regular exercise can {improve} your mood.",
 "base",
-"dopo can il verbo va alla forma base",
 "after can the verb is in the base form"
 ],
 [
 "Many people {prefer} to travel by train.",
 "pres",
-"soggetto plurale al presente: senza -s",
 "plural subject in the present: no -s"
 ],
 [
 "The teacher {explained} the problem again because nobody understood.",
 "past",
-"nobody understood è al passato: anche questo",
 "nobody understood is past, so this is too"
 ],
 [
 "We stayed inside {because} it was raining heavily.",
 "conj",
-"introduce la causa",
 "it introduces the reason"
 ],
 [
 "{Although} it was late, the shop was still open.",
 "conj",
-"introduce un contrasto, seguito da soggetto e verbo",
 "it introduces a contrast, followed by subject and verb"
 ],
 [
 "The student {whose} project won the prize is from Spain.",
 "rel",
-"possesso: whose",
 "possession: whose"
 ],
 [
 "I have lived in this city {since} 2019.",
 "prep",
-"present perfect + data di inizio: since",
 "present perfect + starting point: since"
 ],
 [
 "The government plans to {reduce} taxes for small businesses.",
 "base",
-"dopo to il verbo va alla forma base",
 "after to the verb is in the base form",
 {
 "keep": 3
@@ -639,740 +592,596 @@ const FIB = [
 [
 "The museum was {completely} renovated last year.",
 "adv",
-"tra be e un participio serve un avverbio in -ly",
 "between be and a past participle you need an -ly adverb"
 ],
 [
 "She {usually} takes the train to work.",
 "adv",
-"avverbio di frequenza tra soggetto e verbo",
 "frequency adverb between subject and verb"
 ],
 [
 "The new software is {relatively} easy to use.",
 "adv",
-"prima di un aggettivo serve un avverbio",
 "before an adjective you need an adverb"
 ],
 [
 "Temperatures dropped {sharply} during the night.",
 "adv",
-"dopo il verbo, per dire come: avverbio",
 "after the verb, to say how: adverb"
 ],
 [
 "The researchers {regularly} updated their data.",
 "adv",
-"tra soggetto e verbo serve un avverbio",
 "between subject and verb you need an adverb"
 ],
 [
 "The project was {finally} completed in May.",
 "adv",
-"tra be e un participio serve un avverbio",
 "between be and a past participle you need an adverb"
 ],
 [
 "The town is {heavily} dependent on tourism.",
 "adv",
-"prima di un aggettivo serve un avverbio. heavy diventa heavily",
 "before an adjective you need an adverb. heavy becomes heavily"
 ],
 [
 "He {suddenly} realized that he had made a mistake.",
 "adv",
-"tra soggetto e verbo serve un avverbio",
 "between subject and verb you need an adverb"
 ],
 [
 "The {growth} of the city created new problems.",
 "noun",
-"tra the e of serve un nome (grow, growth)",
 "between the and of you need a noun (grow, growth)"
 ],
 [
 "She showed great {patience} with the children.",
 "noun",
-"dopo un aggettivo serve un nome",
 "after an adjective you need a noun"
 ],
 [
 "The {government} announced new measures yesterday.",
 "noun",
-"soggetto della frase: nome",
 "subject of the sentence: noun"
 ],
 [
 "There is a strong {connection} between diet and health.",
 "noun",
-"dopo a + aggettivo serve un nome",
 "after a + adjective you need a noun"
 ],
 [
 "Many {scientists} agree that the climate is changing.",
 "noun_pl",
-"dopo many il nome va al plurale",
 "after many the noun is plural"
 ],
 [
 "The company reported a large {profit} this year.",
 "noun",
-"dopo a + aggettivo serve un nome",
 "after a + adjective you need a noun"
 ],
 [
 "The {importance} of sleep is often underestimated.",
 "noun",
-"tra the e of serve un nome",
 "between the and of you need a noun"
 ],
 [
 "Several {countries} have signed the agreement.",
 "noun_pl",
-"dopo several il nome va al plurale (country, countries)",
 "after several the noun is plural (country, countries)"
 ],
 [
 "The instructions were more {complicated} than I expected.",
 "adj",
-"more + aggettivo + than",
 "more + adjective + than"
 ],
 [
 "It was a {beautiful} morning in early spring.",
 "adj",
-"tra a e un nome serve un aggettivo",
 "between a and a noun you need an adjective"
 ],
 [
 "The city has an {efficient} public transport system.",
 "adj",
-"tra an e un nome serve un aggettivo",
 "between an and a noun you need an adjective"
 ],
 [
 "Fresh vegetables are {essential} for a healthy diet.",
 "adj",
-"be + aggettivo + for",
 "be + adjective + for"
 ],
 [
 "This is the most {expensive} hotel in town.",
 "adj",
-"the most + aggettivo: superlativo",
 "the most + adjective: superlative"
 ],
 [
 "Life in the countryside is {quieter} than in the city.",
 "comp",
-"prima di than serve un comparativo (quiet, quieter)",
 "before than you need a comparative (quiet, quieter)"
 ],
 [
 "The movie was so {boring} that I fell asleep.",
 "adj",
-"so + aggettivo + that",
 "so + adjective + that"
 ],
 [
 "She felt {nervous} before the interview.",
 "adj",
-"dopo feel serve un aggettivo",
 "after feel you need an adjective"
 ],
 [
 "Before {leaving} the house, check that the windows are closed.",
 "ing",
-"dopo una preposizione il verbo va in -ing",
 "after a preposition the verb takes -ing"
 ],
 [
 "She is good at {solving} complex problems.",
 "ing",
-"dopo at il verbo va in -ing",
 "after at the verb takes -ing"
 ],
 [
 "The letter was {written} by a famous author.",
 "pp",
-"passivo: was + participio (write, wrote, written)",
 "passive: was + past participle (write, wrote, written)"
 ],
 [
 "Last summer we {traveled} around Portugal.",
 "past",
-"last summer: past simple (ortografia americana: traveled)",
 "last summer: past simple (American spelling: traveled)"
 ],
 [
 "The population has {increased} rapidly since 2000.",
 "pp",
-"has + participio",
 "has + past participle"
 ],
 [
 "Many students {struggle} with time management.",
 "pres",
-"soggetto plurale al presente: senza -s",
 "plural subject in the present: no -s"
 ],
 [
 "You should {consider} all the options before deciding.",
 "base",
-"dopo should il verbo va alla forma base",
 "after should the verb is in the base form"
 ],
 [
 "The museum {opened} in 1995.",
 "past",
-"una data passata: past simple",
 "a past date: past simple"
 ],
 [
 "They have {chosen} a new leader.",
 "pp",
-"have + participio (choose, chose, chosen)",
 "have + past participle (choose, chose, chosen)"
 ],
 [
 "She wants to {study} abroad next year.",
 "base",
-"dopo to il verbo va alla forma base",
 "after to the verb is in the base form"
 ],
 [
 "{Despite} the rain, the match continued.",
 "prep",
-"introduce un contrasto ed è seguito da un nome, non da una frase",
 "it introduces a contrast and is followed by a noun, not a clause"
 ],
 [
 "I will call you {when} I arrive at the station.",
 "conj",
-"introduce un momento",
 "it introduces a time"
 ],
 [
 "The book {which} you lent me was fascinating.",
 "rel",
-"si riferisce a una cosa: which",
 "it refers to a thing: which"
 ],
 [
 "She has worked here {for} ten years.",
 "prep",
-"present perfect + durata: for",
 "present perfect + length of time: for"
 ],
 [
 "{Unless} you hurry, you will miss the bus.",
 "conj",
-"significa se non",
 "it means if not"
 ],
 [
 "The results were promising. {However}, more research is needed.",
 "link",
-"inizio frase con virgola, contrasto con la frase prima",
 "start of sentence with a comma, contrast with the previous one"
 ],
 [
 "The new treatment {significantly} reduced the risk of infection.",
 "adv",
-"tra soggetto e verbo serve un avverbio in -ly",
 "between subject and verb you need an -ly adverb"
 ],
 [
 "The two studies reached {entirely} different conclusions.",
 "adv",
-"prima di un aggettivo serve un avverbio",
 "before an adjective you need an adverb"
 ],
 [
 "Online sales have grown {considerably} in recent years.",
 "adv",
-"dopo il verbo, per dire quanto: avverbio",
 "after the verb, to say how much: adverb"
 ],
 [
 "The village is {largely} dependent on fishing.",
 "adv",
-"prima di un aggettivo serve un avverbio",
 "before an adjective you need an adverb"
 ],
 [
 "The report was {poorly} written and hard to follow.",
 "adv",
-"tra be e un participio serve un avverbio",
 "between be and a past participle you need an adverb"
 ],
 [
 "Most of the evidence {strongly} supports the theory.",
 "adv",
-"tra soggetto e verbo serve un avverbio",
 "between subject and verb you need an adverb"
 ],
 [
 "The disease mainly affects {elderly} patients.",
 "adj",
-"prima di un nome serve un aggettivo. elderly finisce in -ly ma è un aggettivo",
 "before a noun you need an adjective. elderly ends in -ly but is an adjective"
 ],
 [
 "The situation became {increasingly} complex over time.",
 "adv",
-"prima di un aggettivo serve un avverbio",
 "before an adjective you need an adverb"
 ],
 [
 "The company {eventually} agreed to pay compensation.",
 "adv",
-"tra soggetto e verbo serve un avverbio. eventually vuol dire alla fine, non eventualmente",
 "between subject and verb you need an adverb. eventually means in the end"
 ],
 [
 "The bridge was {temporarily} closed after the storm.",
 "adv",
-"tra be e un participio serve un avverbio",
 "between be and a past participle you need an adverb"
 ],
 [
 "Children learn languages {remarkably} fast.",
 "adv",
-"prima di un altro avverbio serve un avverbio",
 "before another adverb you need an adverb"
 ],
 [
 "The data were {carefully} analyzed by two independent teams.",
 "adv",
-"tra be e un participio serve un avverbio",
 "between be and a past participle you need an adverb"
 ],
 [
 "Prices fell {dramatically} after the announcement.",
 "adv",
-"dopo il verbo, per dire come: avverbio",
 "after the verb, to say how: adverb"
 ],
 [
 "He spoke {confidently} about his research.",
 "adv",
-"dopo il verbo, per dire come: avverbio",
 "after the verb, to say how: adverb"
 ],
 [
 "The plan was {originally} designed for a smaller city.",
 "adv",
-"tra be e un participio serve un avverbio",
 "between be and a past participle you need an adverb"
 ],
 [
 "The {absence} of clear rules created confusion.",
 "noun",
-"tra the e of serve un nome (absent, absence)",
 "between the and of you need a noun (absent, absence)"
 ],
 [
 "Climate change is a serious {threat} to coastal cities.",
 "noun",
-"dopo a + aggettivo serve un nome",
 "after a + adjective you need a noun"
 ],
 [
 "The study is based on the {assumption} that people act rationally.",
 "noun",
-"tra the e that serve un nome (assume, assumption)",
 "between the and that you need a noun (assume, assumption)"
 ],
 [
 "Lack of sleep can have serious {consequences} for health.",
 "noun_pl",
-"dopo un aggettivo, senza articolo: nome plurale",
 "after an adjective with no article: plural noun"
 ],
 [
 "The {survey} was completed by more than five hundred students.",
 "noun",
-"soggetto della frase: nome",
 "subject of the sentence: noun"
 ],
 [
 "There is growing {evidence} that exercise protects the brain.",
 "noun",
-"dopo un aggettivo serve un nome, non numerabile",
 "after an adjective you need a noun (uncountable)"
 ],
 [
 "The museum attracts a large number of {visitors} every summer.",
 "noun_pl",
-"a number of + nome plurale",
 "a number of + plural noun"
 ],
 [
 "Her {ability} to stay calm impressed everyone.",
 "noun",
-"dopo her serve un nome (able, ability)",
 "after her you need a noun (able, ability)"
 ],
 [
 "The {purpose} of the meeting was to discuss the budget.",
 "noun",
-"tra the e of serve un nome",
 "between the and of you need a noun"
 ],
 [
 "The project received {funding} from the European Union.",
 "noun",
-"dopo il verbo, oggetto: nome",
 "after the verb, the object: noun"
 ],
 [
 "The {phenomenon} was first described in the nineteenth century.",
 "noun",
-"dopo the, soggetto singolare (was): phenomenon, non phenomena",
 "after the, singular subject (was): phenomenon, not phenomena"
 ],
 [
 "There was a significant {difference} between the two groups.",
 "noun",
-"dopo a + aggettivo serve un nome",
 "after a + adjective you need a noun"
 ],
 [
 "The {debate} over nuclear energy continues today.",
 "noun",
-"soggetto della frase: nome",
 "subject of the sentence: noun"
 ],
 [
 "Several {criteria} were used to select the participants.",
 "noun_pl",
-"dopo several il plurale; criterion fa criteria",
 "after several, plural; criterion becomes criteria"
 ],
 [
 "Public {opinion} changed quickly after the scandal.",
 "noun",
-"dopo un aggettivo serve un nome",
 "after an adjective you need a noun"
 ],
 [
 "The plan seemed {reasonable} to most of the board.",
 "adj",
-"dopo seem serve un aggettivo",
 "after seem you need an adjective"
 ],
 [
 "Many people are {reluctant} to change their habits.",
 "adj",
-"be + aggettivo + to",
 "be + adjective + to"
 ],
 [
 "The proposal is not financially {feasible} at the moment.",
 "adj",
-"dopo un avverbio, con be: aggettivo",
 "after an adverb, with be: adjective"
 ],
 [
 "The instructions were {vague} and confusing.",
 "adj",
-"coordinato con confusing: aggettivo",
 "paired with confusing: adjective"
 ],
 [
 "Clean water is a {basic} human right.",
 "adj",
-"tra a e un nome serve un aggettivo",
 "between a and a noun you need an adjective"
 ],
 [
 "The city needs a more {sustainable} transport system.",
 "adj",
-"more + aggettivo + nome",
 "more + adjective + noun"
 ],
 [
 "Rents in the center are far {higher} than in the suburbs.",
 "comp",
-"far + comparativo + than",
 "far + comparative + than"
 ],
 [
 "This is one of the {oldest} universities in Europe.",
 "sup",
-"one of the + superlativo + nome plurale",
 "one of the + superlative + plural noun"
 ],
 [
 "The results were {consistent} with earlier studies.",
 "adj",
-"be + aggettivo + with",
 "be + adjective + with"
 ],
 [
 "The second experiment was even more {successful} than the first.",
 "adj",
-"more + aggettivo + than",
 "more + adjective + than"
 ],
 [
 "Smoking is {harmful} to almost every organ in the body.",
 "adj",
-"be + aggettivo + to",
 "be + adjective + to"
 ],
 [
 "The town has a {diverse} population.",
 "adj",
-"tra a e un nome serve un aggettivo",
 "between a and a noun you need an adjective"
 ],
 [
 "The task was {easier} than we had expected.",
 "comp",
-"prima di than serve un comparativo (easy, easier)",
 "before than you need a comparative (easy, easier)"
 ],
 [
 "The film received {positive} reviews from critics.",
 "adj",
-"prima di un nome serve un aggettivo",
 "before a noun you need an adjective"
 ],
 [
 "Researchers are {aware} of the limits of their method.",
 "adj",
-"be + aggettivo + of",
 "be + adjective + of"
 ],
 [
 "Instead of {driving}, more people now cycle to work.",
 "ing",
-"dopo instead of il verbo va in -ing",
 "after instead of the verb takes -ing"
 ],
 [
 "He apologized for {arriving} late.",
 "ing",
-"dopo for il verbo va in -ing",
 "after for the verb takes -ing"
 ],
 [
 "She succeeded in {convincing} the board.",
 "ing",
-"dopo in il verbo va in -ing",
 "after in the verb takes -ing"
 ],
 [
 "The rules were {changed} without any warning.",
 "pp",
-"passivo: were + participio",
 "passive: were + past participle"
 ],
 [
 "The results have not yet been {published}.",
 "pp",
-"been + participio: passivo",
 "been + past participle: passive"
 ],
 [
 "By the time we arrived, the film had already {begun}.",
 "pp",
-"had + participio (begin, began, begun)",
 "had + past participle (begin, began, begun)"
 ],
 [
 "Over two million people have {visited} the exhibition.",
 "pp",
-"have + participio",
 "have + past participle"
 ],
 [
 "Last year the company {hired} fifty new engineers.",
 "past",
-"last year: past simple",
 "last year: past simple"
 ],
 [
 "In 2010 the government {introduced} a new tax.",
 "past",
-"una data passata: past simple",
 "a past date: past simple"
 ],
 [
 "The war {lasted} more than five years.",
 "past",
-"fatto concluso nel passato: past simple",
 "finished event in the past: past simple"
 ],
 [
 "She {taught} mathematics for twenty years before retiring.",
 "past",
-"teach, taught, taught: past simple irregolare",
 "teach, taught, taught: irregular past simple"
 ],
 [
 "Most experts {agree} that the problem is serious.",
 "pres",
-"soggetto plurale al presente: senza -s",
 "plural subject in the present: no -s"
 ],
 [
 "The study {suggests} that diet affects mood.",
 "pres",
-"soggetto singolare al presente: -s",
 "singular subject in the present: add -s"
 ],
 [
 "Each student {receives} a certificate at the end.",
 "pres",
-"each + verbo singolare: -s",
 "each + singular verb: add -s"
 ],
 [
 "Young children need to {develop} basic social skills.",
 "base",
-"dopo need to: forma base",
 "after need to: base form"
 ],
 [
 "The new law will {protect} workers from unfair dismissal.",
 "base",
-"dopo will: forma base",
 "after will: base form"
 ],
 [
 "We must {ensure} that every child has access to education.",
 "base",
-"dopo must: forma base",
 "after must: base form"
 ],
 [
 "The goal is to {encourage} people to recycle more.",
 "base",
-"dopo to: forma base",
 "after to: base form"
 ],
 [
 "Too much screen time may {affect} children's sleep.",
 "base",
-"dopo may: forma base. affect è il verbo, effect è il nome",
 "after may: base form. affect is the verb, effect is the noun"
 ],
 [
 "{Whereas} older people prefer newspapers, young people read news online.",
 "conj",
-"mette a confronto due frasi",
 "it compares two clauses"
 ],
 [
 "The project failed {because} of a lack of funding.",
 "prep",
-"because of + nome: introduce la causa",
 "because of + noun: it introduces the reason"
 ],
 [
 "The data were incomplete. {Therefore}, the results must be treated with caution.",
 "link",
-"inizio frase con virgola: introduce una conseguenza",
 "start of sentence with a comma: it introduces a consequence"
 ],
 [
 "The village, {which} lies at the foot of the mountain, has only two shops.",
 "rel",
-"relativa tra virgole riferita a una cosa: which, mai that",
 "non-defining clause about a thing: which, never that"
 ],
 [
 "The scientist {who} discovered the virus won an award.",
 "rel",
-"si riferisce a una persona: who",
 "it refers to a person: who"
 ],
 [
 "The museum is closed {during} the winter months.",
 "prep",
-"during + periodo di tempo",
 "during + period of time"
 ],
 [
 "{Although} the plan was expensive, it was approved.",
 "conj",
-"contrasto seguito da soggetto e verbo",
 "contrast followed by subject and verb"
 ],
 [
 "She speaks three languages, {including} Japanese.",
 "prep",
-"introduce un esempio da un gruppo",
 "it introduces an example from a group"
 ],
 [
 "The experiment was repeated {twice} to confirm the results.",
 "adv",
-"dopo il verbo, quante volte: avverbio",
 "after the verb, how many times: adverb"
 ],
 [
 "Neither the students {nor} the teachers liked the new schedule.",
 "conj",
-"neither ... nor",
 "neither ... nor"
 ],
 [
 "The test was difficult, {but} most students passed.",
 "conj",
-"dopo la virgola, contrasto tra due frasi",
 "after the comma, contrast between two clauses"
 ],
 [
 "Research on this topic is still {limited}.",
 "adj",
-"dopo be + still serve un aggettivo",
 "after be + still you need an adjective"
 ],
 [
 "The factory produces {thousands} of cars every year.",
 "noun_pl",
-"thousands of: nome plurale",
 "thousands of: plural noun"
 ],
 [
 "The doctor gave her some useful {advice}.",
 "noun",
-"advice non è numerabile: niente -s",
 "advice is uncountable: no -s"
 ]
 ];
 
 const T = {
-  it: {
-    title: "Lettura DET",
-    sub: "Read and Complete (3 minuti a testo) e Fill in the Blanks (20 secondi a frase), con correzione immediata e spiegazione.",
-    passage: "Testo", sentence: "Frase", of: "di", time: "Tempo", rightSoFar: "Giuste finora",
-    rcHint: "Ogni quadratino è una lettera. Invio passa alla parola successiva. Prima passata: le parole facili senza fermarti. Seconda: le difficili. Terza: rileggi per il senso e riempi le caselle vuote.",
-    rcSubmit: "Invia il testo", rcSkip: "Cambia testo", rcNext: "Testo successivo", rcAgain: "Ricomincia i testi",
-    fbHint: "Nei primi 3 secondi decidi che parte del discorso serve, poi scrivi subito la parola. Meglio un tentativo che una casella vuota.",
-    fbSubmit: "Invia", fbNext: "Frase successiva", fbNewSet: "Nuova serie da 10",
-    session: "Questa sessione", stEmpty: "Caselle vuote", stSpell: "Errori di ortografia",
-    logEmpty: "Le parole che sbagli compariranno qui, con la versione corretta.",
-    copy: "Copia il riepilogo", restart: "Azzera la sessione", copied: "Copiato",
-    rights: "Tutti i diritti riservati.",
-    disclaimer: "Esercizi originali scritti nello stile del Duolingo English Test, con ortografia americana. Pagina non ufficiale, non affiliata a Duolingo.",
-    rcScore: (r, t) => `${r} parole giuste su ${t}`, timeUsed: u => `Tempo usato: ${u} su 3:00.`,
-    tEmpty: "Vuote", tEnd: "Desinenza", tSpell: "Ortografia", tWrong: "Parola sbagliata",
-    emptyTag: "vuota", endTag: "desinenza", spellTag: "ortografia",
-    right: "Giusta", needed: "serviva", wrote: w => `Hai scritto “${w}”`, leftEmpty: "Casella lasciata vuota",
-    answer: "Risposta", posLbl: "Tipo di parola",
-    sumTitle: "Lettura DET", words: "parole",
-    pos: { adv: "avverbio", noun: "nome", noun_pl: "nome plurale", adj: "aggettivo", comp: "comparativo", sup: "superlativo", ing: "verbo in -ing", pp: "participio passato", past: "past simple", pres: "verbo al presente", base: "verbo alla forma base", conj: "congiunzione", rel: "pronome relativo", prep: "preposizione", link: "connettivo" },
-    sumWrote: "scritto", sumNeeded: "serviva", errs: "Errori",
-    planSummary: "Hai un piano dalla tua AI?", planApply: "Applica",
-    planHelp: "Incolla il codice che ti ha dato la tua AI, per esempio rc=2&fb=10 (2 testi di Read and Complete e 10 frasi di Fill in the Blanks). Applicarlo azzera la sessione.",
-    planText: (p, a, b) => "Piano della tua AI: " + [p.rc ? `Read and Complete ${Math.min(a, p.rc)}/${p.rc} testi` : "", p.fb ? `Fill in the Blanks ${Math.min(b, p.fb)}/${p.fb} frasi` : ""].filter(Boolean).join(", ") + ".",
-    planDone: "Piano completato. Copia il riepilogo e incollalo nella chat con la tua AI.", planBad: "Codice non valido. Esempio: rc=2&fb=10", planLine: "Piano"
-  },
   en: {
     title: "DET Reading",
     sub: "Read and Complete (3 minutes per text) and Fill in the Blanks (20 seconds per sentence), with instant correction and explanations.",
@@ -1400,9 +1209,7 @@ const T = {
     planDone: "Plan complete. Copy the summary and paste it into the chat with your AI.", planBad: "Invalid code. Example: rc=2&fb=10", planLine: "Plan"
   }
 };
-let lang = null;
-try { lang = localStorage.getItem("det-lang"); } catch (e) {}
-if (lang !== "it" && lang !== "en") lang = (navigator.language || "").toLowerCase().startsWith("it") ? "it" : "en";
+const lang = "en";
 const t = k => T[lang][k];
 
 const $ = id => document.getElementById(id);
@@ -1417,7 +1224,7 @@ function lev(a, b) {
     d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
   return d[a.length][b.length];
 }
-// tipo di errore: vuota, desinenza, ortografia, parola sbagliata
+// error type: empty, ending, spelling, wrong word
 function kind(target, full, typed) {
   if (!typed) return "empty";
   if (stem(full) === stem(target)) return "end";
@@ -1461,7 +1268,7 @@ function wireBoxes(pane, onEnter) {
   });
 }
 
-// C-test: prima frase intatta, poi metà finale di una parola su due. Nomi propri e parole con apostrofo restano interi.
+// C-test: first sentence intact, then the second half of every other word is removed. Proper nouns and words with apostrophes stay whole.
 function buildCtest(text) {
   const firstEnd = text.indexOf(". ") + 2;
   const head = text.slice(0, firstEnd), rest = text.slice(firstEnd);
@@ -1543,7 +1350,7 @@ const FB_TIME = 20, FB_SET = 10;
 let fbSet = [], fbPos = 0, fbTick = null, fbLeft = FB_TIME, fbDone = false;
 function fbSeen() { try { return new Set(JSON.parse(localStorage.getItem("det-fb-seen") || "[]")); } catch (e) { return new Set(); } }
 function fbMarkSeen(s) { try { const x = fbSeen(); x.add(s); localStorage.setItem("det-fb-seen", JSON.stringify([...x])); } catch (e) {} }
-function fbKeep(item) { const w = item[0].match(/\{(.+?)\}/)[1]; return (item[4] && item[4].keep) || Math.max(1, Math.round(w.length * 0.4)); }
+function fbKeep(item) { const w = item[0].match(/\{(.+?)\}/)[1]; return (item[3] && item[3].keep) || Math.max(1, Math.round(w.length * 0.4)); }
 function fbNewSet() {
   const seen = fbSeen();
   fbSet = [...shuffle(FIB.filter(f => !seen.has(f[0]))), ...shuffle(FIB.filter(f => seen.has(f[0])))].slice(0, FB_SET);
@@ -1578,7 +1385,7 @@ function fbSubmit() {
 }
 function fbShowResult() {
   const f = fbLog[fbLog.length - 1]; if (!f || !fbDone) return;
-  const [, pos, whyIt, whyEn] = f.item, why = lang === "it" ? whyIt : whyEn, pl = t("pos")[pos];
+  const [, pos, why] = f.item, pl = t("pos")[pos];
   const box = $("fbResult");
   box.className = "result " + (f.ok ? "full" : "part");
   const expl = `<p>${t("posLbl")}: ${esc(pl)}. ${esc(why.charAt(0).toUpperCase() + why.slice(1))}.</p>`;
@@ -1591,7 +1398,7 @@ $("fbSubmit").addEventListener("click", fbSubmit);
 wireBoxes($("paneFB"), () => fbSubmit());
 $("fbNext").addEventListener("click", () => { if (fbPos + 1 < fbSet.length) { fbPos++; fbLoad(); } else fbNewSet(); });
 
-// ---------- schede ----------
+// ---------- tabs ----------
 function showTab(which) {
   const rc = which === "rc";
   $("tabRC").setAttribute("aria-selected", rc); $("tabFB").setAttribute("aria-selected", !rc);
@@ -1601,7 +1408,7 @@ function showTab(which) {
 $("tabRC").addEventListener("click", () => showTab("rc"));
 $("tabFB").addEventListener("click", () => showTab("fb"));
 
-// ---------- riepilogo ----------
+// ---------- summary ----------
 function tagOf(k) { return { empty: t("emptyTag"), end: t("endTag"), spell: t("spellTag"), wrong: "" }[k]; }
 function renderSummary() {
   const rt = rcLog.reduce((a, r) => a + r.total, 0), rr = rcLog.reduce((a, r) => a + r.right, 0);
@@ -1617,7 +1424,7 @@ function renderSummary() {
   renderPlan();
 }
 function summaryText() {
-  let s = `${t("sumTitle")}, ${new Date().toLocaleDateString(lang === "it" ? "it-IT" : "en-US")}\n`;
+  let s = `${t("sumTitle")}, ${new Date().toLocaleDateString("en-US")}\n`;
   if (plan) s += `${t("planLine")}: rc=${plan.rc}&fb=${plan.fb}, ${rcLog.length >= plan.rc && fbLog.length >= plan.fb ? "OK" : `${rcLog.length}/${plan.rc}, ${fbLog.length}/${plan.fb}`}\n`;
   if (rcLog.length) {
     const rt = rcLog.reduce((a, r) => a + r.total, 0), rr = rcLog.reduce((a, r) => a + r.right, 0), sum = k => rcLog.reduce((a, r) => a + r.c[k], 0);
@@ -1638,7 +1445,7 @@ $("copy").addEventListener("click", () => {
 });
 $("restart").addEventListener("click", () => { rcLog = []; fbLog = []; renderSummary(); rcOrder = freshOrder(); rcPos = 0; rcLoad(); fbNewSet(); });
 
-// ---------- piano dalla AI (#rc=2&fb=10 nell'indirizzo, oppure codice incollato) ----------
+// ---------- AI plan (#rc=2&fb=10 in the URL, or a pasted code) ----------
 let plan = null;
 function parsePlan(str) {
   const m = {};
@@ -1674,16 +1481,12 @@ $("planCopy").addEventListener("click", () => {
 });
 window.addEventListener("hashchange", () => { const p = parsePlan(location.hash); if (p) applyPlan(p); });
 
-// ---------- lingua ----------
+// ---------- interface text ----------
 function applyLang() {
   document.documentElement.lang = lang;
   document.querySelectorAll("[data-i]").forEach(el => { const v = T[lang][el.dataset.i]; if (typeof v === "string") el.textContent = v; });
-  $("langIt").setAttribute("aria-pressed", lang === "it"); $("langEn").setAttribute("aria-pressed", lang === "en");
   rcShowResult(); fbShowResult(); renderSummary();
 }
-function setLang(l) { lang = l; try { localStorage.setItem("det-lang", l); } catch (e) {} applyLang(); }
-$("langIt").addEventListener("click", () => setLang("it"));
-$("langEn").addEventListener("click", () => setLang("en"));
 
 rcLoad(); fbNewSet(); applyLang();
 { const p = parsePlan(location.hash); if (p) applyPlan(p); }

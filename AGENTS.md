@@ -1,3 +1,3 @@
 # DET Coach
 
-Before doing anything in this folder, read `ISTRUZIONI_AI.md`: it explains how to coach the user for the Duolingo English Test with these pages and how to keep `registro/registro.md` up to date. Reply in the user's language.
+Before doing anything in this folder, read `AI_INSTRUCTIONS.md`: it explains how to coach the user for the Duolingo English Test with these pages and how to keep `progress/log.md` up to date. Always reply in the language the user writes in.

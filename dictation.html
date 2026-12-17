@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="it">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Dettato DET</title>
+<title>DET Dictation</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@400;600&display=swap">
@@ -36,9 +36,6 @@ header { display: flex; flex-wrap: wrap; align-items: flex-start; justify-conten
 .head { display: flex; flex-direction: column; gap: 4px; flex: 1 1 320px; }
 h1 { font-size: 1.6rem; margin: 0; letter-spacing: -0.01em; text-wrap: balance; }
 .sub { color: var(--muted); margin: 0; font-size: 0.95rem; max-width: 62ch; }
-.lang { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; padding: 3px; background: var(--surface); flex: none; }
-.lang button { font: inherit; font-weight: 700; font-size: 0.9rem; min-width: 48px; min-height: 40px; border: none; border-radius: 999px; background: transparent; color: var(--muted); cursor: pointer; }
-.lang button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
 .settings { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: end; }
 .field { display: flex; flex-direction: column; gap: 4px; }
 .field label { font-size: 0.8rem; color: var(--muted); }
@@ -103,12 +100,8 @@ footer b { color: var(--fg); }
 <div class="wrap">
   <header>
     <div class="head">
-      <h1 data-i="title">Dettato DET</h1>
+      <h1 data-i="title">DET Dictation</h1>
       <p class="sub" data-i="sub"></p>
-    </div>
-    <div class="lang" role="group" aria-label="Lingua / Language">
-      <button id="langIt" aria-pressed="true">IT</button>
-      <button id="langEn" aria-pressed="false">EN</button>
     </div>
   </header>
 
@@ -383,31 +376,6 @@ const BANK = {
 };
 
 const T = {
-  it: {
-    title: "Dettato DET", sub: "Allenamento per Listen and Type: 3 ascolti, 1 minuto, correzione parola per parola con desinenze, parole piccole e ortografia segnate.",
-    lblLevel: "Frasi", optMix: "Miste (più frasi lunghe)", optLong: "Lunghe", optMid: "Medie", optShort: "Brevi",
-    lblVoice: "Voce", lblRate: "Velocità", lblTimer: "Timer", opt1min: "1 minuto", optNoTimer: "Senza timer",
-    sentence: "Frase", of: "di", time: "Tempo", perfectSoFar: "Perfette finora", noLimit: "senza limite",
-    submit: "Invia", next: "Frase successiva", newSet: "Nuova serie", placeholder: "Scrivi qui quello che senti",
-    h0: "Primo ascolto: ascolta senza scrivere.", h1: "Ora scrivi. Usa gli altri ascolti per i buchi.",
-    h2: "Ultimo ascolto rimasto: controlla -ed, -s, 's e le parole piccole.", h3: "Nessun ascolto rimasto. Rileggi e invia.",
-    hDone: "Leggi la correzione, poi passa alla frase successiva.",
-    noSpeech: "Questo browser non legge il testo ad alta voce. Apri la pagina in Chrome, Safari o Edge.",
-    session: "Questa sessione", stPerfect: "Frasi perfette", stWords: "Parole giuste", stEnd: "Desinenze e accordi", stSmall: "Parole piccole perse",
-    logEmpty: "Le frasi che sbagli compariranno qui, con la versione corretta.",
-    copy: "Copia il riepilogo", restart: "Nuova serie", copied: "Copiato",
-    rights: "Tutti i diritti riservati.",
-    disclaimer: "Frasi originali scritte nello stile del Duolingo English Test, con ortografia americana. La voce è quella sintetica del tuo dispositivo, non la voce del test. Pagina non ufficiale, non affiliata a Duolingo.",
-    perfect: "Perfetta", partial: (o, t) => `Parzialmente corretta: ${o} parole su ${t}`, wrote: "Hai scritto", empty: "(vuoto)",
-    missing: w => `manca "${w}"`, voiceDefault: "Voce predefinita",
-    cls: { end: "desinenza", agree: "accordo", sound: "suono simile", spell: "ortografia", diff: "parola diversa", split: "parola staccata" },
-    tags: { end: "Desinenze e accordi", small: "Parole piccole", spell: "Ortografia", diff: "Parole sentite male", miss: "Parole mancanti", extra: "Parole in più" },
-    sumTitle: "Dettato DET", level: "frasi", sumLine: (p, n, w) => `Frasi perfette ${p}/${n}, parole giuste ${w}%`, written: "Scritto",
-    planSummary: "Hai un piano dalla tua AI?", planApply: "Applica",
-    planHelp: "Incolla il codice che ti ha dato la tua AI, per esempio n=10&level=long (10 frasi lunghe). level può essere mix, short, mid o long. Applicarlo azzera la sessione.",
-    planText: (p, a) => `Piano della tua AI: ${p.n} frasi (${T.it["opt" + {mix: "Mix", short: "Short", mid: "Mid", long: "Long"}[p.level]].toLowerCase()}). Fatte: ${Math.min(a, p.n)}/${p.n}.`,
-    planDone: "Piano completato. Copia il riepilogo e incollalo nella chat con la tua AI.", planBad: "Codice non valido. Esempio: n=10&level=long", planLine: "Piano"
-  },
   en: {
     title: "DET Dictation", sub: "Practice for Listen and Type: 3 plays, 1 minute, word-by-word correction that marks endings, small words and spelling.",
     lblLevel: "Sentences", optMix: "Mixed (mostly long)", optLong: "Long", optMid: "Medium", optShort: "Short",
@@ -434,9 +402,7 @@ const T = {
     planDone: "Plan complete. Copy the summary and paste it into the chat with your AI.", planBad: "Invalid code. Example: n=10&level=long", planLine: "Plan"
   }
 };
-let lang = null;
-try { lang = localStorage.getItem("det-lang"); } catch (e) {}
-if (lang !== "it" && lang !== "en") lang = (navigator.language || "").toLowerCase().startsWith("it") ? "it" : "en";
+const lang = "en";
 const t = k => T[lang][k];
 
 const SMALL = new Set(["a","an","the","of","to","in","on","at","for","by","with","from","and","or","but","is","are","was","were","be","been","has","have","had","it","its","that","this","as","than","up","down","i'd","i've","we've","she's","he's","it's","they're"]);
@@ -504,7 +470,7 @@ function loadSentence() {
   renderDots();
 }
 
-// ---------- correzione ----------
+// ---------- grading ----------
 function norm(s) { return s.normalize("NFD").replace(/[\u0300-\u036f]/g, ""); }
 function tokens(s) { return norm(s).toLowerCase().replace(/[‘’`]/g, "'").replace(/-/g, " ").replace(/[^a-z0-9' ]+/g, " ").split(/\s+/).filter(Boolean); }
 function displayTokens(s) { return s.replace(/-/g, " ").split(/\s+/).filter(Boolean); }
@@ -554,7 +520,7 @@ function joinSplit(tt, y) {
   }
   return out;
 }
-// salva dati grezzi; i testi si compongono al momento, così cambiano con la lingua
+// store raw data; display text is built when rendered
 function grade(target, typedRaw) {
   const tt = tokens(target), shown = displayTokens(target);
   const joined = joinSplit(tt, tokens(typedRaw)), y = joined.map(o => o.w);
@@ -618,7 +584,7 @@ function summaryText() {
   const n = results.length, perfect = results.filter(r => r.perfect).length;
   const words = results.reduce((a, r) => a + r.total, 0), ok = results.reduce((a, r) => a + r.ok, 0);
   const sum = k => results.reduce((a, r) => a + r.cats[k], 0);
-  let s = `${t("sumTitle")}, ${new Date().toLocaleDateString(lang === "it" ? "it-IT" : "en-US")}, ${t("level")}: ${$("level").selectedOptions[0].text}\n`;
+  let s = `${t("sumTitle")}, ${new Date().toLocaleDateString("en-US")}, ${t("level")}: ${$("level").selectedOptions[0].text}\n`;
   if (plan) s += `${t("planLine")}: n=${plan.n}&level=${plan.level}, ${Math.min(n, plan.n)}/${plan.n}\n`;
   s += t("sumLine")(perfect, n, words ? Math.round(100 * ok / words) : 0) + "\n";
   s += Object.keys(t("tags")).map(k => `${t("tags")[k]} ${sum(k)}`).join(", ") + "\n\n";
@@ -682,13 +648,9 @@ function applyLang() {
   document.documentElement.lang = lang;
   document.querySelectorAll("[data-i]").forEach(el => { const v = T[lang][el.dataset.i]; if (typeof v === "string") el.textContent = v; });
   $("answer").placeholder = t("placeholder");
-  $("langIt").setAttribute("aria-pressed", lang === "it"); $("langEn").setAttribute("aria-pressed", lang === "en");
   if (!tick) $("timer").textContent = timerLabel();
   renderDots(); showResult(); renderSummary();
 }
-function setLang(l) { lang = l; try { localStorage.setItem("det-lang", l); } catch (e) {} applyLang(); }
-$("langIt").addEventListener("click", () => setLang("it"));
-$("langEn").addEventListener("click", () => setLang("en"));
 
 if ("speechSynthesis" in window) { loadVoices(); speechSynthesis.onvoiceschanged = loadVoices; } else loadVoices();
 newSet(); applyLang();

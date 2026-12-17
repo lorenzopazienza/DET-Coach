@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="it">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -20,7 +20,6 @@ a.card { display: flex; flex-direction: column; gap: 8px; padding: 22px; backgro
 a.card:hover, a.card:focus-visible { border-color: var(--accent); }
 a.card h2 { margin: 0; font-size: 1.3rem; color: var(--accent); }
 a.card p { margin: 0; color: var(--muted); font-size: 0.95rem; }
-a.card .en { font-size: 0.88rem; }
 footer { border-top: 1px solid var(--line); padding-top: 14px; color: var(--muted); font-size: 0.85rem; display: flex; flex-direction: column; gap: 4px; }
 footer b { color: var(--fg); }
 </style>
@@ -29,28 +28,25 @@ footer b { color: var(--fg); }
 <div class="wrap">
   <header>
     <h1>DET Coach</h1>
-    <p class="sub">Esercizi per prepararsi al Duolingo English Test, con correzione immediata. Practice for the Duolingo English Test, with instant correction.</p>
+    <p class="sub">Practice for the Duolingo English Test, aimed at a score of about 130 (C1), with instant correction and an optional AI coach.</p>
   </header>
   <div class="grid">
-    <a class="card" href="lettura.html">
-      <h2>Lettura · Reading</h2>
-      <p>Read and Complete (50 testi, 3 minuti) e Fill in the Blanks (158 frasi, 20 secondi), con spiegazione di ogni risposta.</p>
-      <p class="en">50 texts and 158 sentences, with an explanation for every answer.</p>
+    <a class="card" href="reading.html">
+      <h2>Reading</h2>
+      <p>Read and Complete (50 texts, 3 minutes each) and Fill in the Blanks (158 sentences, 20 seconds each), with an explanation for every answer.</p>
     </a>
-    <a class="card" href="dettato.html">
-      <h2>Dettato · Dictation</h2>
-      <p>Listen and Type: 175 frasi lette dalla voce del dispositivo, 3 ascolti, 1 minuto, correzione parola per parola.</p>
-      <p class="en">175 sentences read by your device's voice, 3 plays, 1 minute, word-by-word correction.</p>
+    <a class="card" href="dictation.html">
+      <h2>Dictation</h2>
+      <p>Listen and Type: 175 sentences read by your device's voice, 3 plays, 1 minute, word-by-word correction.</p>
     </a>
-    <a class="card" href="istruzioni-ai.html">
-      <h2>Con la tua AI · With your AI</h2>
-      <p>Come allenarti con la tua AI: l'AI ti assegna gli esercizi con un link, tu li fai e lei analizza i risultati.</p>
-      <p class="en">Practice with an AI coach: it assigns exercises with a link, you do them, it analyzes your results.</p>
+    <a class="card" href="ai-guide.html">
+      <h2>With your AI</h2>
+      <p>Practice with an AI coach: it assigns exercises with a plan code, you do them, it analyzes your results and keeps your log.</p>
     </a>
   </div>
   <footer>
-    <span><b>© 2026 Lorenzo Pazienza</b>. Tutti i diritti riservati. All rights reserved.</span>
-    <span>Pagina non ufficiale, non affiliata a Duolingo. Unofficial, not affiliated with Duolingo.</span>
+    <span><b>© 2026 Lorenzo Pazienza</b>. All rights reserved.</span>
+    <span>Unofficial project, not affiliated with Duolingo.</span>
   </footer>
 </div>
 </body>
